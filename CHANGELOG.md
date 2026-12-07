@@ -11,20 +11,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Game data from the **Speed Legends** update (game build Auto-399168), read with game mappings built fresh for this update.
-- 18 new parts, 40 rarities in all, for Multiplayer Tour and Campaign: the Slipstream parts (Pressurizing, Aerodynamic and more), the Pursuit parts, the Afterburner Cyclers, Overcharged Injectors and Surge Coupler.
-- Arcade: a **Speed Legends** tab with the two new Podracer events and the M-68, M-336 Carmine, M-337 Warrior and M-338 Tempest time trials.
-- New traits: Trapper now starts with Concussion Mine and Status Scrubber, and Tech Expert gains Adaptive Systems.
+- Game data from the **Speed Legends** update (game build Auto-399168), read with game mappings built fresh for this update. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- 18 new parts, 40 rarities in all, for Multiplayer Tour and Campaign: the Slipstream parts (Pressurizing, Aerodynamic and more), the Pursuit parts, the Afterburner Cyclers, Overcharged Injectors and Surge Coupler. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Arcade: a **Speed Legends** tab with the two new Podracer events and the M-68, M-336 Carmine, M-337 Warrior and M-338 Tempest time trials. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- New traits: Trapper now starts with Concussion Mine and Status Scrubber, and Tech Expert gains Adaptive Systems. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
 
 ### Changed
 
-- Bounce Back (Tenacious, Multiplayer Tour) increases Speed after a Crash reset instead of granting Surging.
-- Keep Your Cool works from fourth place or lower in Multiplayer Tour and sixth or lower in Campaign (was ninth).
-- Power to Thrusters lasts 15s (was 10s), and Combat Adrenaline also triggers when you cause a System Malfunction.
-- Feel, Don't Think's top-speed build-up runs on a 10s timer (was 5s).
-- The Broker's "exceptionally high speeds" contract pays 45 credits per second (was 65).
-- System Malfunction length effects (Underhanded Upperhand, System Degausser, Accelerated Recovery) now multiply the timer, as the game does.
-- Clandestine Aid's bonus credits are starting credits.
+- Bounce Back (Tenacious, Multiplayer Tour) increases Speed after a Crash reset instead of granting Surging. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Keep Your Cool works from fourth place or lower in Multiplayer Tour and sixth or lower in Campaign (was ninth). ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Power to Thrusters lasts 15s (was 10s), and Combat Adrenaline also triggers when you cause a System Malfunction. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Feel, Don't Think's top-speed build-up runs on a 10s timer (was 5s). ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- The Broker's "exceptionally high speeds" contract pays 45 credits per second (was 65). ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- System Malfunction length effects (Underhanded Upperhand, System Degausser, Accelerated Recovery) now multiply the timer, as the game does. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Clandestine Aid's bonus credits are starting credits. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
 
 ## [1.2.1] - 2026-11-13
 
