@@ -11,12 +11,18 @@ import { speeds, toKmh } from './speeds.ts';
 // · Boost 8 · Battery 0 · Advanced 6, no parts or abilities.
 const SHARED = 'gr2-m106475806';
 
-/** The legacy planner's encoder, indexing straight into the data arrays (what every existing link was made with). */
+// The legacy site was built from the export before the Speed Legends update. Its 300 parts are build-order.json's first
+// 300 entries; parts added by later updates are appended after them, so they're not in the legacy site's arrays.
+const LEGACY_PART_COUNT = 300;
+const legacyIds = new Set(buildOrder.parts.slice(0, LEGACY_PART_COUNT));
+const legacyAffixes = planner.affixes.filter((p) => legacyIds.has(p.id));
+
+/** The legacy planner's encoder, indexing straight into its data arrays (what every existing link was made with). */
 function legacyEncode(b: Build): string {
   const idx = (list: readonly { id: string }[], id: string): number => list.findIndex((x) => x.id === id);
   const b36 = (n: number, w: number): string => n.toString(36).padStart(w, '0');
   const lv = planner.slots.map((s) => b36(b.levels[s.id] ?? 0, 1)).join('');
-  const pt = b.parts.map((id) => b36(idx(planner.affixes, id), 2)).join('');
+  const pt = b.parts.map((id) => b36(idx(legacyAffixes, id), 2)).join('');
   const ab = b.abilities.map((id) => b36(idx(planner.abilities, id), 2)).join('');
   const fv = b.favours.map((id) => b36(idx(planner.favours, id), 2)).join('');
   return `gr2-${b.mode === 'campaign' ? 'c' : 'm'}${idx(planner.vehicles, b.vehicle)}${b36(idx(planner.styles, b.style ?? ''), 2)}${lv}.${pt}.${ab}.${fv}`.replace(/\.+$/, '');
@@ -34,7 +40,7 @@ const sampleBuilds = (): Build[] => {
       vehicle: (planner.vehicles[i % 3]?.id ?? 'Car') as VehicleId,
       style: style.id,
       levels: Object.fromEntries(planner.slots.map((s, k) => [s.id, (i + k * 3) % 11])),
-      parts: planner.affixes.filter((_, k) => k % (37 + i) === 0).slice(0, 10).map((p) => p.id),
+      parts: legacyAffixes.filter((_, k) => k % (37 + i) === 0).slice(0, 10).map((p) => p.id),
       abilities: fitAbilities(planner, planner.abilities.filter((_, k) => k % (11 + i) === 0).map((a) => a.id)),
       favours: campaign ? planner.favours.filter((_, k) => k % (13 + i) === 0).map((f) => f.id) : [],
     };
@@ -70,6 +76,21 @@ describe('build codes', () => {
     const code = encodeBuild(b);
     const patched: BuildOrder = { ...buildOrder, parts: [...buildOrder.parts, 'AFX_Added_In_A_Patch'] };
     expect(decodeBuild(code, planner, patched)).toEqual({ ...b, active: {} });
+  });
+
+  it('round-trips builds with parts added after the legacy site, at their appended positions', () => {
+    const part = (id: string | undefined): Build['parts'][number] => {
+      const p = planner.affixes.find((x) => x.id === id);
+      if (!p) throw new Error(`no part ${id ?? '(none)'}`);
+      return p.id;
+    };
+    const added = buildOrder.parts.slice(LEGACY_PART_COUNT, LEGACY_PART_COUNT + 3).map(part);
+    expect(added).toHaveLength(3);
+    const b: Build = { ...freshBuild('mp'), abilities: [], parts: [...added, part('AFX_Takedown_ResetHeat')] };
+    const code = encodeBuild(b);
+    const b36 = (n: number): string => n.toString(36).padStart(2, '0');
+    expect(code.split('.')[1]).toBe([300, 301, 302, 299].map(b36).join(''));
+    expect(decodeBuild(code)).toEqual({ ...b, active: {} });
   });
 
   it('skips parts the game has since removed instead of loading the wrong ones', () => {

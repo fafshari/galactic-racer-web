@@ -170,7 +170,7 @@
     "CampaignRewardsTuneConfig.bIncreaseGaurenteedAffixRarityByOne": {"label": "Guaranteed part rarity +1", "unit": "", "sure": "name", "tip": "The guaranteed reward part is one rarity tier higher."},
 
     "CampaignTuneConfig.BonusStrikes": {"label": "Bonus strikes", "unit": "", "sure": "name", "tip": "Extra strikes (League Tokens) in the campaign."},
-    "CampaignTuneConfig.CarryoverCreditsFlatBonus": {"label": "Carry-over credits", "unit": "credits", "sure": "name", "tip": "Credits carried into the next tour."},
+    "CampaignTuneConfig.StartingCreditsBonus": {"label": "Starting credits", "unit": "credits", "sure": "name", "tip": "Extra credits at the start of a tour."},
     "CampaignTuneConfig.BonusChanceForBlackMarketNodes": {"label": "Black market chance", "unit": "", "sure": "name", "tip": "Extra chance for black market stops to appear on the map."},
     "CampaignTuneConfig.ChanceMechanicBonusStrike": {"label": "Mechanic bonus-strike chance", "unit": "%", "axes": ["Knock-outs", "Chance (%)"], "sure": "inferred", "tip": "Chance of getting a strike back from the Mechanic after being knocked out."},
 

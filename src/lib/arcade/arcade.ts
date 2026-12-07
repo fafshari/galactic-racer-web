@@ -16,6 +16,7 @@ export const CATEGORY_NAMES: Readonly<Record<string, string>> = {
   Quick: 'Quick',
   Acid: 'Acid',
   Deluxe: 'Deluxe',
+  Exp0: 'Speed Legends', // the game's own name for this tab (EXP0_Tab in EventArcadeText_Exp0)
 };
 
 export const TYPE_NAMES: Readonly<Record<ArcadeEventType, string>> = {

@@ -311,6 +311,18 @@
     "glyph": false,
     "kb": 6
   },
+  "T_UI_AFX_Afterburner_OverchargedAfterFullUse_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Afterburner_OverchargedAfterFullUse_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 4
+  },
   "T_UI_AFX_Afterburner_OverchargedRechargeRate_Icn": {
     "w": 96,
     "h": 96,
@@ -371,6 +383,18 @@
     "glyph": false,
     "kb": 8
   },
+  "T_UI_AFX_Afterburner_ReadyRamjetOnFullUse_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Afterburner_ReadyRamjetOnFullUse_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
   "T_UI_AFX_Afterburner_RefillOnImpact_v1_Icn": {
     "w": 96,
     "h": 96,
@@ -402,6 +426,18 @@
     "kb": 2
   },
   "T_UI_AFX_Afterburner_ShieldedAfterFullUse_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 5
+  },
+  "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Lg_Icn": {
     "w": 236,
     "h": 122,
     "glyph": false,
@@ -1985,6 +2021,18 @@
     "glyph": false,
     "kb": 6
   },
+  "T_UI_AFX_Overcharged_increaseSpeed_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Overcharged_increaseSpeed_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
   "T_UI_AFX_PerfectStart_GainOvercharged_v1_Icn": {
     "w": 96,
     "h": 96,
@@ -2044,6 +2092,42 @@
     "h": 122,
     "glyph": false,
     "kb": 7
+  },
+  "T_UI_AFX_Position_increasedAfterburnerPower_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Position_increasedAfterburnerPower_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
+  "T_UI_AFX_Position_increasedRamjetPower_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Position_increasedRamjetPower_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
+  "T_UI_AFX_Position_increasedSpeed_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Position_increasedSpeed_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
   },
   "T_UI_AFX_Ramjet_AlarmBoost_Icn": {
     "w": 96,
@@ -2465,6 +2549,42 @@
     "glyph": false,
     "kb": 8
   },
+  "T_UI_AFX_Slipstream_ResetRamjet_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_ResetRamjet_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 5
+  },
+  "T_UI_AFX_Slipstream_gainOvercharge_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_gainOvercharge_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 5
+  },
+  "T_UI_AFX_Slipstream_gainShielded": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_gainShielded_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 4
+  },
   "T_UI_AFX_Slipstream_gainSurging_v1_Icn": {
     "w": 96,
     "h": 96,
@@ -2476,6 +2596,90 @@
     "h": 122,
     "glyph": false,
     "kb": 4
+  },
+  "T_UI_AFX_Slipstream_rechargeEnergy_v1": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_rechargeEnergy_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 5
+  },
+  "T_UI_AFX_Slipstream_recoversCrash_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_recoversCrash_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
+  "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
+  "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 6
+  },
+  "T_UI_AFX_Slipstream_stackingSpeed_v1": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_stackingSpeed_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 9
+  },
+  "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 9
+  },
+  "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 7
   },
   "T_UI_AFX_Slipstreaming_ImprovedBuffs_Icn": {
     "w": 96,
@@ -2609,6 +2813,18 @@
     "glyph": false,
     "kb": 7
   },
+  "T_UI_AFX_Surging_gainOnImpact_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
+  },
+  "T_UI_AFX_Surging_gainOnImpact_Lg_Icn": {
+    "w": 236,
+    "h": 122,
+    "glyph": false,
+    "kb": 7
+  },
   "T_UI_AFX_SysMalf_GainCooled_Icn": {
     "w": 96,
     "h": 96,
@@ -2657,17 +2873,17 @@
     "glyph": false,
     "kb": 6
   },
-  "T_UI_AFX_SysMalf_PowerfulRamjetAndAfterburner_Icn": {
-    "w": 96,
-    "h": 96,
-    "glyph": false,
-    "kb": 2
-  },
   "T_UI_AFX_SysMalf_PowerfulRamjetAndAfterburner_Lg_Icn": {
     "w": 236,
     "h": 122,
     "glyph": false,
     "kb": 4
+  },
+  "T_UI_AFX_SysMalf_PowerfulRamjet_Icn": {
+    "w": 96,
+    "h": 96,
+    "glyph": false,
+    "kb": 2
   },
   "T_UI_AFX_SysMalf_ShorterMalfunction_Icn": {
     "w": 96,

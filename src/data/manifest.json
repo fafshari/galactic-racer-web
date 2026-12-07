@@ -1,8 +1,8 @@
 {
   "game": "STAR WARS: Galactic Racer",
-  "gameBuild": "Auto-386500",
-  "usmap": "507_SWGR-Win64-Shipping.usmap",
-  "plannerSha256": "8aa074afce85a95408fb2521165acf20f9e03a8ac8f660aa1052035a1ac9a4f6",
-  "icons": 544,
-  "importedAt": "2026-11-13T16:36:41.699Z"
+  "gameBuild": "Auto-399168",
+  "usmap": "Auto-399168_SWGR-Win64-Shipping.usmap",
+  "plannerSha256": "eda2add7b20625fa600537fa52117185ce932368a7b2513bbc82f71a4ac840a0",
+  "icons": 580,
+  "importedAt": "2026-12-07T20:15:38.842Z"
 }
