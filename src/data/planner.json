@@ -1,7 +1,7 @@
 {
   "meta": {
     "game": "STAR WARS: Galactic Racer",
-    "build": "Auto-386500",
+    "build": "Auto-399168",
     "mode": "Multiplayer Tour",
     "abilitySlots": 4,
     "partSlots": {
@@ -4308,8 +4308,8 @@
           "PitchAlignStrengthOnGround": 400,
           "PitchAlignStrengthInAir": 200,
           "PitchInputAngleOnGround": [
-            6,
-            6
+            4,
+            2
           ],
           "PitchInputAngleInAir": [
             30,
@@ -6084,9 +6084,9 @@
         "BP_Ability_Repair"
       ],
       "traits": [
-        "TRT_StartWithMine",
-        "TRT_StartWithRepair",
-        "TRT_NoEnergyGainOverchargeImproved"
+        "TRT_StartWithMineAndRepair",
+        "TRT_NoEnergyGainOverchargeImproved",
+        "TRT_AbilitiesReduceAbilityCooldowns_MP"
       ],
       "priority": {
         "Cornering": 23,
@@ -6136,7 +6136,7 @@
       "traits": [
         "TRT_StartWithAutopilot",
         "TRT_CoolingAtBack",
-        "TRT_AfterCrashGainSurge"
+        "TRT_AfterCrashIncreaseSpeed"
       ],
       "priority": {
         "Cornering": 7,
@@ -7287,7 +7287,7 @@
     "TRT_SurgeForTakedowns": {
       "id": "TRT_SurgeForTakedowns",
       "name": "Combat Adrenaline",
-      "desc": "Takedowns grant Surging for 10s.",
+      "desc": "Takedowns and triggering System Malfunction on opponents grants Surging for 10s.",
       "rules": [
         {
           "once": false,
@@ -7311,23 +7311,39 @@
             }
           ],
           "tunesets": []
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "Malfunction",
+              "props": {
+                "ResetOnCompletion": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 10
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
         }
       ],
       "icon": "T_UI_Ability_Rush_Icn"
     },
-    "TRT_StartWithMine": {
-      "id": "TRT_StartWithMine",
+    "TRT_StartWithMineAndRepair": {
+      "id": "TRT_StartWithMineAndRepair",
       "name": "Trapper",
-      "desc": "Start with Concussion Mine Ability installed.",
+      "desc": "Start with Concussion Mine and Status Scrubber Abilities installed.",
       "rules": [],
       "icon": "T_UI_Ability_Mines_Icn"
-    },
-    "TRT_StartWithRepair": {
-      "id": "TRT_StartWithRepair",
-      "name": "Careful",
-      "desc": "Start with Status Scrubber Ability installed.",
-      "rules": [],
-      "icon": "T_UI_BlackMarketRepair_Icn"
     },
     "TRT_NoEnergyGainOverchargeImproved": {
       "id": "TRT_NoEnergyGainOverchargeImproved",
@@ -7357,6 +7373,27 @@
         }
       ],
       "icon": "T_UI_Keyword_Overcharged_Icn"
+    },
+    "TRT_AbilitiesReduceAbilityCooldowns_MP": {
+      "id": "TRT_AbilitiesReduceAbilityCooldowns_MP",
+      "name": "Adaptive Systems",
+      "desc": "Activating Abilities reduces Ability reload time.",
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "ActivateAbility",
+              "props": {}
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Trait_AbilityCooldownsReduced_Stackable_MP"
+          ]
+        }
+      ],
+      "icon": "T_UI_Icon_Medium_FPO"
     },
     "TRT_StartWithShield": {
       "id": "TRT_StartWithShield",
@@ -7407,7 +7444,7 @@
     "TRT_GainSurgeOnShieldLoss": {
       "id": "TRT_GainSurgeOnShieldLoss",
       "name": "Power to Thrusters",
-      "desc": "When Shielded is lost, gain Surging for 10s.",
+      "desc": "When Shielded is lost, gain Surging for 15s.",
       "rules": [
         {
           "once": false,
@@ -7424,7 +7461,7 @@
               "type": "ApplyVehicleTimedCondition",
               "props": {
                 "ConditionToApply": "Vehicle.Condition.Surging",
-                "TimeToApplyFor": 10
+                "TimeToApplyFor": 15
               },
               "tracked": false,
               "tunesets": []
@@ -7445,7 +7482,7 @@
     "TRT_CoolingAtBack": {
       "id": "TRT_CoolingAtBack",
       "name": "Keep Your Cool",
-      "desc": "While in ninth position or lower, gain Cooled.",
+      "desc": "While in fourth position or lower, gain Cooled.",
       "rules": [
         {
           "once": false,
@@ -7453,7 +7490,7 @@
             {
               "type": "TrackedRacePosition",
               "props": {
-                "RacePositionRequired": 8
+                "RacePositionRequired": 3
               }
             }
           ],
@@ -7474,10 +7511,10 @@
       ],
       "icon": "T_UI_Keyword_Cooled_Icn"
     },
-    "TRT_AfterCrashGainSurge": {
-      "id": "TRT_AfterCrashGainSurge",
+    "TRT_AfterCrashIncreaseSpeed": {
+      "id": "TRT_AfterCrashIncreaseSpeed",
       "name": "Bounce Back",
-      "desc": "Upon resetting from a Crash, gain Surging for 15s.",
+      "desc": "Upon resetting from a Crash, moderately increase Speed.",
       "rules": [
         {
           "once": false,
@@ -7487,18 +7524,11 @@
               "props": {}
             }
           ],
-          "effects": [
-            {
-              "type": "ApplyVehicleTimedCondition",
-              "props": {
-                "ConditionToApply": "Vehicle.Condition.Surging",
-                "TimeToApplyFor": 15
-              },
-              "tracked": false,
-              "tunesets": []
-            }
-          ],
-          "tunesets": []
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_2",
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
         }
       ],
       "icon": "T_UI_Keyword_Crash_Icn"
@@ -8304,6 +8334,13 @@
       ],
       "icon": "T_UI_Keyword_Position_Icn"
     },
+    "TRT_StartWithRepair": {
+      "id": "TRT_StartWithRepair",
+      "name": "Careful",
+      "desc": "Start with Status Scrubber Ability installed.",
+      "rules": [],
+      "icon": "T_UI_BlackMarketRepair_Icn"
+    },
     "TRT_SurgeWhenSysMalfRecovery": {
       "id": "TRT_SurgeWhenSysMalfRecovery",
       "name": "What Doesn’t Kill You",
@@ -8416,10 +8453,39 @@
       ],
       "icon": "T_UI_Icon_Medium_FPO"
     },
+    "TRT_AfterCrashGainSurge": {
+      "id": "TRT_AfterCrashGainSurge",
+      "name": "Bounce Back",
+      "desc": "Upon resetting from a Crash, gain Surging for 15s.",
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleResetAfterCrash",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 15
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_Keyword_Crash_Icn"
+    },
     "TRT_CoolingAtBack_Campaign": {
       "id": "TRT_CoolingAtBack_Campaign",
       "name": "Keep Your Cool",
-      "desc": "While in ninth position or lower, gain Cooled.",
+      "desc": "While in sixth position or lower, gain Cooled.",
       "rules": [
         {
           "once": false,
@@ -8484,13 +8550,36 @@
     "TRT_SurgeForTakedownsUpgrade": {
       "id": "TRT_SurgeForTakedownsUpgrade",
       "name": "Combat Adrenaline II",
-      "desc": "Takedowns grant Surging for an additional 10s.",
+      "desc": "Combat Adrenaline grants Surging for an additional 10s.",
       "rules": [
         {
           "once": false,
           "requires": [
             {
               "type": "Takedown",
+              "props": {
+                "ResetOnCompletion": true
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 20
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "Malfunction",
               "props": {
                 "ResetOnCompletion": true
               }
@@ -8590,6 +8679,13 @@
         }
       ],
       "icon": "T_UI_Keyword_Position_Icn"
+    },
+    "TRT_StartWithMine": {
+      "id": "TRT_StartWithMine",
+      "name": "Trapper",
+      "desc": "Start with Concussion Mine Ability installed.",
+      "rules": [],
+      "icon": "T_UI_Ability_Mines_Icn"
     },
     "TRT_AbilitiesReduceAbilityCooldowns": {
       "id": "TRT_AbilitiesReduceAbilityCooldowns",
@@ -8721,7 +8817,7 @@
     "TRT_BurningInfiniteRamjetAndAfterburner": {
       "id": "TRT_BurningInfiniteRamjetAndAfterburner",
       "name": "Unlimited Power",
-      "desc": "While Burning, Afterburner does not consume fuel and Ramjet does not gain heat.",
+      "desc": "While Burning, Afterburner does not consume fuel and active Ramjet does not gain heat.",
       "rules": [
         {
           "once": false,
@@ -8854,7 +8950,7 @@
             {
               "type": "AddPassiveRule",
               "props": {
-                "PassiveToApply": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
+                "PassiveToApply": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
               },
               "tracked": false,
               "tunesets": []
@@ -8863,7 +8959,7 @@
           "tunesets": []
         },
         {
-          "once": false,
+          "once": true,
           "requires": [
             {
               "type": "TrackedVehicleCondition",
@@ -8874,24 +8970,24 @@
             {
               "type": "Timer",
               "props": {
-                "TimerThreshold": 5
+                "TimerThreshold": 10
               }
             }
           ],
           "effects": [
             {
-              "type": "AddTrackedPassiveRule",
+              "type": "AddPassiveRule",
               "props": {
                 "PassiveToApply": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
               },
-              "tracked": true,
+              "tracked": false,
               "tunesets": []
             }
           ],
           "tunesets": [
             "TNS_Trait_IncreasedTopSpeedBy1"
           ],
-          "via": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
         },
         {
           "once": false,
@@ -8918,7 +9014,7 @@
             }
           ],
           "tunesets": [],
-          "via": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
         },
         {
           "once": false,
@@ -8945,7 +9041,110 @@
             }
           ],
           "tunesets": [],
-          "via": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Surging"
+              }
+            },
+            {
+              "type": "Timer",
+              "props": {
+                "TimerThreshold": 10
+              }
+            },
+            {
+              "type": "Timer",
+              "props": {
+                "TimerThreshold": 5
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "AddTrackedPassiveRule",
+              "props": {
+                "PassiveToApply": "TRT_SurgeTopSpeedSnowball_Effect_Recursive"
+              },
+              "tracked": true,
+              "tunesets": []
+            }
+          ],
+          "tunesets": [
+            "TNS_Trait_IncreasedTopSpeedBy1"
+          ],
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Surging"
+              }
+            },
+            {
+              "type": "Timer",
+              "props": {
+                "TimerThreshold": 10
+              }
+            },
+            {
+              "type": "VehicleCondition",
+              "props": {
+                "ConditionEnded": "Vehicle.Condition.Surging"
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RemoveItself",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": [],
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Surging"
+              }
+            },
+            {
+              "type": "Timer",
+              "props": {
+                "TimerThreshold": 10
+              }
+            },
+            {
+              "type": "VehicleCondition",
+              "props": {
+                "ConditionStarted": "Vehicle.Condition.Malfunction"
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RemoveItself",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": [],
+          "via": "TRT_SurgeTopSpeedSnowball_InnerTrigger"
         }
       ],
       "icon": "T_UI_Keyword_Overcharged_Icn"
@@ -11734,6 +11933,53 @@
       "art": "T_UI_AFX_Afterburner_MorePowerPerTakedown_v1_Lg_Icn"
     },
     {
+      "id": "AFX_Afterburner_OverchargedAfterFullUse",
+      "name": "Overcharge Cycler",
+      "desc": "After a full Afterburner use, gain Overcharged for 5s.",
+      "hl": [
+        "Afterburner",
+        "Overcharged"
+      ],
+      "rarity": "Epic",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Afterburner",
+        "Overcharged"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "FullAfterburnerUsed",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Overclocked",
+                "TimeToApplyFor": 5
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Afterburner_OverchargedAfterFullUse_Icn",
+      "art": "T_UI_AFX_Afterburner_OverchargedAfterFullUse_Lg_Icn"
+    },
+    {
       "id": "AFX_Afterburner_OverchargedRechargeRate",
       "name": "Overcharging Afterburner",
       "desc": "While Overcharged, Afterburner fuel refills 200% faster.",
@@ -12409,6 +12655,50 @@
       "art": "T_UI_AFX_Afterburner_RamjetCharge_Lg_Icn"
     },
     {
+      "id": "AFX_Afterburner_ReadyRamjetOnFullUse",
+      "name": "Ramjet Cycler",
+      "desc": "After a full Afterburner use, ready Ramjet.",
+      "hl": [
+        "Afterburner",
+        "Ramjet"
+      ],
+      "rarity": "Rare",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Afterburner",
+        "Ramjet"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "FullAfterburnerUsed",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "SetRamjetReady",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Afterburner_ReadyRamjetOnFullUse_Icn",
+      "art": "T_UI_AFX_Afterburner_ReadyRamjetOnFullUse_Lg_Icn"
+    },
+    {
       "id": "AFX_Afterburner_RefillOnImpact_v1",
       "name": "Kinetic Refueler I",
       "desc": "On collision with another vehicle, refill 30% of Afterburner.",
@@ -12734,6 +13024,149 @@
       ],
       "icon": "T_UI_AFX_Afterburner_ShieldedAfterFullUse_Icn",
       "art": "T_UI_AFX_Afterburner_ShieldedAfterFullUse_Lg_Icn"
+    },
+    {
+      "id": "AFX_Afterburner_SurgingAfterFullUse_v1",
+      "name": "Surge Cycler I",
+      "desc": "After a full Afterburner use, gain Surging for 3s.",
+      "hl": [
+        "Afterburner",
+        "Surging"
+      ],
+      "rarity": "Rare",
+      "family": 52,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Afterburner",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "FullAfterburnerUsed",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 3
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Icn",
+      "art": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Afterburner_SurgingAfterFullUse_v2",
+      "name": "Surge Cycler II",
+      "desc": "After a full Afterburner use, gain Surging for 6s.",
+      "hl": [
+        "Afterburner",
+        "Surging"
+      ],
+      "rarity": "Epic",
+      "family": 52,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Afterburner",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "FullAfterburnerUsed",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 6
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Icn",
+      "art": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Afterburner_SurgingAfterFullUse_v3",
+      "name": "Surge Cycler III",
+      "desc": "After a full Afterburner use, gain Surging for 10s.",
+      "hl": [
+        "Afterburner",
+        "Surging"
+      ],
+      "rarity": "Legendary",
+      "family": 52,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Afterburner",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "FullAfterburnerUsed",
+              "props": {}
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 10
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Icn",
+      "art": "T_UI_AFX_Afterburner_SurgingAfterFullUse_v1_Lg_Icn"
     },
     {
       "id": "AFX_Afterburner_SurgingFillsFuel",
@@ -18445,6 +18878,170 @@
       "art": "T_UI_AFX_Overcharged_RemoveSysMalf_Lg_Icn"
     },
     {
+      "id": "AFX_Overcharged_increaseSpeed_v1",
+      "name": "Overcharged Injectors I",
+      "desc": "While Overcharged, slighty increase Speed.",
+      "hl": [
+        "Overcharged",
+        "Speed"
+      ],
+      "rarity": "Common",
+      "family": 53,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Overcharged"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Overclocked"
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_2"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Overcharged_increaseSpeed_v1_Icn",
+      "art": "T_UI_AFX_Overcharged_increaseSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Overcharged_increaseSpeed_v2",
+      "name": "Overcharged Injectors II",
+      "desc": "While Overcharged, moderately increase Speed.",
+      "hl": [
+        "Overcharged",
+        "Speed"
+      ],
+      "rarity": "Rare",
+      "family": 53,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Overcharged"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Overclocked"
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_2",
+            "TNS_Affix_IncreaseStat_Speed_2"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Overcharged_increaseSpeed_v1_Icn",
+      "art": "T_UI_AFX_Overcharged_increaseSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Overcharged_increaseSpeed_v3",
+      "name": "Overcharged Injectors III",
+      "desc": "While Overcharged, considerably increase Speed.",
+      "hl": [
+        "Overcharged",
+        "Speed"
+      ],
+      "rarity": "Epic",
+      "family": 53,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Overcharged"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Overclocked"
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_5",
+            "TNS_Affix_IncreaseStat_Speed_2"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Overcharged_increaseSpeed_v1_Icn",
+      "art": "T_UI_AFX_Overcharged_increaseSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Overcharged_increaseSpeed_v4",
+      "name": "Overcharged Injectors IV",
+      "desc": "While Overcharged, greatly increase Speed.",
+      "hl": [
+        "Overcharged",
+        "Speed"
+      ],
+      "rarity": "Legendary",
+      "family": 53,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Overcharged"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedVehicleCondition",
+              "props": {
+                "Condition": "Vehicle.Condition.Overclocked"
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_10"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Overcharged_increaseSpeed_v1_Icn",
+      "art": "T_UI_AFX_Overcharged_increaseSpeed_v1_Lg_Icn"
+    },
+    {
       "id": "AFX_PerfectStart_GainOvercharged",
       "name": "Charging Coils",
       "desc": "Perfect Start grants Overcharged for 30s.",
@@ -18801,6 +19398,566 @@
       ],
       "icon": "T_UI_AFX_PerfectStart_ImprovedSlipstreaming_v2_Icn",
       "art": "T_UI_AFX_PerfectStart_ImprovedSlipstreaming_v2_Lg_Icn"
+    },
+    {
+      "id": "AFX_Position_increasedAfterburnerPower",
+      "name": "Pursuit Fuel",
+      "desc": "For each position behind first, +10% Afterburner power.",
+      "hl": [
+        "Afterburner"
+      ],
+      "rarity": "Rare",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Afterburner"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {}
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 2
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 3
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 4
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 6
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 7
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 8
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 9
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 10
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 11
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Position_increasedAfterburnerPower_Icn",
+      "art": "T_UI_AFX_Position_increasedAfterburnerPower_Lg_Icn"
+    },
+    {
+      "id": "AFX_Position_increasedRamjetPower",
+      "name": "Pursuit Ramjet",
+      "desc": "For each position behind first, +5% Ramjet power.",
+      "hl": [
+        "Ramjet"
+      ],
+      "rarity": "Rare",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Ramjet"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {}
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 2
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 3
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 4
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 6
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 7
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 8
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 9
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 10
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 11
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Position_increasedRamjetPower_Icn",
+      "art": "T_UI_AFX_Position_increasedRamjetPower_Lg_Icn"
+    },
+    {
+      "id": "AFX_Position_increasedSpeed",
+      "name": "Pursuit Velocity",
+      "desc": "For each position behind first, slightly increase Speed.",
+      "hl": [
+        "Speed"
+      ],
+      "rarity": "Rare",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {}
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 2
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 3
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 4
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 6
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 7
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 8
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 9
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 10
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        },
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "TrackedRacePosition",
+              "props": {
+                "RacePositionRequired": 11
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Position_increasedSpeed_Icn",
+      "art": "T_UI_AFX_Position_increasedSpeed_Lg_Icn"
     },
     {
       "id": "AFX_Ramjet_AlarmBoost",
@@ -20878,6 +22035,152 @@
       "art": "T_UI_AFX_Shielded_GainOnSpeed_Lg_Icn"
     },
     {
+      "id": "AFX_Slipstream_ResetRamjet",
+      "name": "Aerodynamic Purge",
+      "desc": "Upon 5s of continuous Slipstreaming, ready Ramjet and reset heat.",
+      "hl": [
+        "Ramjet",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Ramjet",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "SetRamjetReady",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_ResetRamjet_Icn",
+      "art": "T_UI_AFX_Slipstream_ResetRamjet_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_gainOvercharge",
+      "name": "Flux Generators",
+      "desc": "Upon 10s of continuous Slipstreaming, gain Overcharged for 20s.",
+      "hl": [
+        "Overcharged",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Overcharged",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 10
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Overclocked",
+                "TimeToApplyFor": 20
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_gainOvercharge_Icn",
+      "art": "T_UI_AFX_Slipstream_gainOvercharge_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_gainShielded",
+      "name": "Shield Inlets",
+      "desc": "Upon 8s of continuous Slipstreaming, gain Shielded for 20s.",
+      "hl": [
+        "Shielded",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Shielded",
+                "TimeToApplyFor": 20
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_gainShielded",
+      "art": "T_UI_AFX_Slipstream_gainShielded_Lg_Icn"
+    },
+    {
       "id": "AFX_Slipstream_gainSurging_v1",
       "name": "Surging Inlets I",
       "desc": "Upon Slipstreaming for 5s, gain Surging for 5s.",
@@ -21217,6 +22520,1051 @@
       ],
       "icon": "T_UI_AFX_Slipstream_gainSurging_v1_Icn",
       "art": "T_UI_AFX_Slipstream_gainSurging_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_rechargeEnergy_v1",
+      "name": "Aerodynamic Charger I",
+      "desc": "Upon 8s of continuous Slipstreaming, recharge 1 Energy.",
+      "hl": [
+        "Energy",
+        "Slipstreaming"
+      ],
+      "rarity": "Common",
+      "family": 54,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Energy",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RefillBatteryEnergy",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_rechargeEnergy_v1",
+      "art": "T_UI_AFX_Slipstream_rechargeEnergy_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_rechargeEnergy_v2",
+      "name": "Aerodynamic Charger II",
+      "desc": "Upon 8s of continuous Slipstreaming, recharge 2 Energy.",
+      "hl": [
+        "Energy",
+        "Slipstreaming"
+      ],
+      "rarity": "Rare",
+      "family": 54,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RefillBatteryEnergy",
+              "props": {
+                "EnergyValue": 2
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_rechargeEnergy_v1",
+      "art": "T_UI_AFX_Slipstream_rechargeEnergy_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_rechargeEnergy_v3",
+      "name": "Aerodynamic Charger III",
+      "desc": "Upon 8s of continuous Slipstreaming, recharge 3 Energy.",
+      "hl": [
+        "Energy",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": 54,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RefillBatteryEnergy",
+              "props": {
+                "EnergyValue": 3
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_rechargeEnergy_v1",
+      "art": "T_UI_AFX_Slipstream_rechargeEnergy_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_rechargeEnergy_v4",
+      "name": "Aerodynamic Charger IV",
+      "desc": "Upon 8s of continuous Slipstreaming, recharge 4 Energy.",
+      "hl": [
+        "Energy",
+        "Slipstreaming"
+      ],
+      "rarity": "Legendary",
+      "family": 54,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "RefillBatteryEnergy",
+              "props": {
+                "EnergyValue": 4
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_rechargeEnergy_v1",
+      "art": "T_UI_AFX_Slipstream_rechargeEnergy_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_recoversCrash",
+      "name": "Aerodynamic Repair",
+      "desc": "Upon 10s of continuous Slipstreaming, recover a Crash.",
+      "hl": [
+        "Crash",
+        "Slipstreaming"
+      ],
+      "rarity": "Legendary",
+      "family": null,
+      "tier": null,
+      "mp": [],
+      "campaign": [
+        "General",
+        "Legendary",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 10
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "CrashesBalance",
+              "props": {},
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_recoversCrash_Icn",
+      "art": "T_UI_AFX_Slipstream_recoversCrash_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingAfterburnerPower_v1",
+      "name": "Pressurizing Fuel I",
+      "desc": "Every 5s of continuous Slipstreaming, +2% Afterburner power.",
+      "hl": [
+        "Afterburner",
+        "Slipstreaming"
+      ],
+      "rarity": "Common",
+      "family": 55,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Afterburner",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_002pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingAfterburnerPower_v2",
+      "name": "Pressurizing Fuel II",
+      "desc": "Every 5s of continuous Slipstreaming, +5% Afterburner power.",
+      "hl": [
+        "Afterburner",
+        "Slipstreaming"
+      ],
+      "rarity": "Rare",
+      "family": 55,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Afterburner",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingAfterburnerPower_v3",
+      "name": "Pressurizing Fuel III",
+      "desc": "Every 5s of continuous Slipstreaming, +10% Afterburner power.",
+      "hl": [
+        "Afterburner",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": 55,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Afterburner",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingAfterburnerPower_v4",
+      "name": "Pressurizing Fuel IV",
+      "desc": "Every 5s of continuous Slipstreaming, +15% Afterburner power.",
+      "hl": [
+        "Afterburner",
+        "Slipstreaming"
+      ],
+      "rarity": "Legendary",
+      "family": 55,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Afterburner",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Afterburner_MorePower_010pc",
+            "TNS_Affix_Afterburner_MorePower_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingAfterburnerPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingRamjetPower_v1",
+      "name": "Pressurizing Ramjet I",
+      "desc": "Every 5s of continuous Slipstreaming, +1% Ramjet power.",
+      "hl": [
+        "Ramjet",
+        "Slipstreaming"
+      ],
+      "rarity": "Common",
+      "family": 57,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Ramjet",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_001pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingRamjetPower_v2",
+      "name": "Pressurizing Ramjet II",
+      "desc": "Every 5s of continuous Slipstreaming, +2% Ramjet power.",
+      "hl": [
+        "Ramjet",
+        "Slipstreaming"
+      ],
+      "rarity": "Rare",
+      "family": 57,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Ramjet",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingRamjetPower_v3",
+      "name": "Pressurizing Ramjet III",
+      "desc": "Every 5s of continuous Slipstreaming, +3% Ramjet power.",
+      "hl": [
+        "Ramjet",
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": 57,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Ramjet",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingRamjetPower_v4",
+      "name": "Pressurizing Ramjet IV",
+      "desc": "Every 5s of continuous Slipstreaming, +4% Ramjet power.",
+      "hl": [
+        "Ramjet",
+        "Slipstreaming"
+      ],
+      "rarity": "Legendary",
+      "family": 57,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Ramjet",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc",
+            "TNS_Affix_Ramjet_MorePower_001pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingRamjetPower_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSpeed_v1",
+      "name": "Pressurizing Drive I",
+      "desc": "Every 10s of continuous Slipstreaming, slightly increases Speed.",
+      "hl": [
+        "Slipstreaming",
+        "Speed"
+      ],
+      "rarity": "Common",
+      "family": 58,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 10
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSpeed_v1",
+      "art": "T_UI_AFX_Slipstream_stackingSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSpeed_v2",
+      "name": "Pressurizing Drive II",
+      "desc": "Every 8s of continuous Slipstreaming, slightly increases Speed.",
+      "hl": [
+        "Slipstreaming",
+        "Speed"
+      ],
+      "rarity": "Rare",
+      "family": 58,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 8
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSpeed_v1",
+      "art": "T_UI_AFX_Slipstream_stackingSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSpeed_v3",
+      "name": "Pressurizing Drive III",
+      "desc": "Every 6s of continuous Slipstreaming, slightly increases Speed.",
+      "hl": [
+        "Slipstreaming",
+        "Speed"
+      ],
+      "rarity": "Epic",
+      "family": 58,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 6
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSpeed_v1",
+      "art": "T_UI_AFX_Slipstream_stackingSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSpeed_v4",
+      "name": "Pressurizing Drive IV",
+      "desc": "Every 4s of continuous Slipstreaming, slightly increases Speed.",
+      "hl": [
+        "Slipstreaming",
+        "Speed"
+      ],
+      "rarity": "Legendary",
+      "family": 58,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 4
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_IncreaseStat_Speed_1"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSpeed_v1",
+      "art": "T_UI_AFX_Slipstream_stackingSpeed_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSurgingPotency_v1",
+      "name": "Pressurizing Surge I",
+      "desc": "Every 5s of continuous Slipstreaming, +5% Surging potency.",
+      "hl": [
+        "Slipstreaming",
+        "Surging"
+      ],
+      "rarity": "Rare",
+      "family": 59,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Drafting",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Condition_Surging_IncreasePotency_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSurgingPotency_v2",
+      "name": "Pressurizing Surge II",
+      "desc": "Every 5s of continuous Slipstreaming, +8% Surging potency.",
+      "hl": [
+        "Slipstreaming",
+        "Surging"
+      ],
+      "rarity": "Epic",
+      "family": 59,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Drafting",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Condition_Surging_IncreasePotency_005pc",
+            "TNS_Affix_Condition_Surging_IncreasePotency_002pc",
+            "TNS_Affix_Condition_Surging_IncreasePotency_001pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingSurgingPotency_v3",
+      "name": "Pressurizing Surge III",
+      "desc": "Every 5s of continuous Slipstreaming, +10% Surging potency.",
+      "hl": [
+        "Slipstreaming",
+        "Surging"
+      ],
+      "rarity": "Legendary",
+      "family": 59,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Drafting",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Condition_Surging_IncreasePotency_010pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingSurgingPotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingincreasePotency_v1",
+      "name": "Pressurizing Inlets I",
+      "desc": "Every 5s of continuous Slipstreaming, +5% Slipstreaming potency.",
+      "hl": [
+        "Slipstreaming"
+      ],
+      "rarity": "Common",
+      "family": 56,
+      "tier": 1,
+      "mp": [
+        "General",
+        "Common"
+      ],
+      "campaign": [
+        "General",
+        "Common",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Stronger_Slipstreaming_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingincreasePotency_v2",
+      "name": "Pressurizing Inlets II",
+      "desc": "Every 5s of continuous Slipstreaming, +7% Slipstreaming potency.",
+      "hl": [
+        "Slipstreaming"
+      ],
+      "rarity": "Rare",
+      "family": 56,
+      "tier": 2,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Stronger_Slipstreaming_005pc",
+            "TNS_Affix_Stronger_Slipstreaming_002pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingincreasePotency_v3",
+      "name": "Pressurizing Inlets III",
+      "desc": "Every 5s of continuous Slipstreaming, +10% Slipstreaming potency.",
+      "hl": [
+        "Slipstreaming"
+      ],
+      "rarity": "Epic",
+      "family": 56,
+      "tier": 3,
+      "mp": [
+        "General",
+        "Epic"
+      ],
+      "campaign": [
+        "General",
+        "Epic",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Stronger_Slipstreaming_005pc",
+            "TNS_Affix_Stronger_Slipstreaming_005pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Lg_Icn"
+    },
+    {
+      "id": "AFX_Slipstream_stackingincreasePotency_v4",
+      "name": "Pressurizing Inlets IV",
+      "desc": "Every 5s of continuous Slipstreaming, +12% Slipstreaming potency.",
+      "hl": [
+        "Slipstreaming"
+      ],
+      "rarity": "Legendary",
+      "family": 56,
+      "tier": 4,
+      "mp": [
+        "General",
+        "Legendary",
+        "GoodExperimental"
+      ],
+      "campaign": [
+        "General",
+        "Legendary",
+        "GoodExperimental",
+        "Drafting"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "VehicleDrafting",
+              "props": {
+                "ComparisonOperation": "EqualsOrMoreThan",
+                "DraftDuration": 5
+              }
+            }
+          ],
+          "effects": [],
+          "tunesets": [
+            "TNS_Affix_Stronger_Slipstreaming_005pc",
+            "TNS_Affix_Stronger_Slipstreaming_005pc",
+            "TNS_Affix_Stronger_Slipstreaming_002pc"
+          ]
+        }
+      ],
+      "icon": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Icn",
+      "art": "T_UI_AFX_Slipstream_stackingincreasePotency_v1_Lg_Icn"
     },
     {
       "id": "AFX_Slipstreaming_ImprovedBuffs",
@@ -21907,6 +24255,54 @@
       "art": "T_UI_AFX_Surging_ResetRamjet_Lg_Icn"
     },
     {
+      "id": "AFX_Surging_gainOnImpact",
+      "name": "Surge Coupler",
+      "desc": "On collision with another vehicle, gain Surging for 3s.",
+      "hl": [
+        "Surging"
+      ],
+      "rarity": "Rare",
+      "family": null,
+      "tier": null,
+      "mp": [
+        "General",
+        "Rare"
+      ],
+      "campaign": [
+        "General",
+        "Rare",
+        "Surge"
+      ],
+      "rules": [
+        {
+          "once": false,
+          "requires": [
+            {
+              "type": "Contact",
+              "props": {
+                "bCountVehicleCollision": true,
+                "Cooldown": 3
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "ApplyVehicleTimedCondition",
+              "props": {
+                "ConditionToApply": "Vehicle.Condition.Surging",
+                "TimeToApplyFor": 3
+              },
+              "tracked": false,
+              "tunesets": []
+            }
+          ],
+          "tunesets": []
+        }
+      ],
+      "icon": "T_UI_AFX_Surging_gainOnImpact_Icn",
+      "art": "T_UI_AFX_Surging_gainOnImpact_Lg_Icn"
+    },
+    {
       "id": "AFX_SysMalf_GainCooled",
       "name": "Emergency Cooling",
       "desc": "During System Malfunction and 10s after, gain Cooled.",
@@ -22280,7 +24676,7 @@
           ]
         }
       ],
-      "icon": "T_UI_AFX_SysMalf_PowerfulRamjetAndAfterburner_Icn",
+      "icon": "T_UI_AFX_SysMalf_PowerfulRamjet_Icn",
       "art": "T_UI_AFX_SysMalf_PowerfulRamjetAndAfterburner_Lg_Icn"
     },
     {
@@ -23568,7 +25964,13 @@
           "requires": [
             {
               "type": "RaceFinish",
-              "props": {}
+              "props": {
+                "OnlyCountCoreCampaignRaces": true,
+                "AllowedNodeTypes": [
+                  "StandardEvent",
+                  "HighRiskEvent"
+                ]
+              }
             },
             {
               "type": "CoreEvent",
@@ -23625,7 +26027,13 @@
           "requires": [
             {
               "type": "RaceFinish",
-              "props": {}
+              "props": {
+                "OnlyCountCoreCampaignRaces": true,
+                "AllowedNodeTypes": [
+                  "StandardEvent",
+                  "HighRiskEvent"
+                ]
+              }
             },
             {
               "type": "CoreEvent",
@@ -23683,7 +26091,13 @@
           "requires": [
             {
               "type": "RaceFinish",
-              "props": {}
+              "props": {
+                "OnlyCountCoreCampaignRaces": true,
+                "AllowedNodeTypes": [
+                  "StandardEvent",
+                  "HighRiskEvent"
+                ]
+              }
             },
             {
               "type": "CoreEvent",
@@ -23732,7 +26146,7 @@
       "rank": 1,
       "name": "Deeper Pockets",
       "desc": "All reward packs include 1 less option, but {perc} chance of increased reward rarity.",
-      "unlock": "Reach Derven Acos with a Satisfactory Rating from the Broker.",
+      "unlock": "Reach Derven Acos with a Satisfactory Rating from the Broker backer.",
       "negative": false,
       "icon": "T_UI_Favor_Sponsor_B_stitch_Icn",
       "rules": [
@@ -30126,6 +32540,84 @@
         }
       ]
     },
+    "TNS_Affix_Afterburner_MorePower_010pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleAfterburnerConfig",
+          "field": "AdditionalAcceleration",
+          "f": 1.25,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleAfterburnerConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.1,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Ramjet_MorePower_005pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleRamjetConfig",
+          "field": "AdditionalAcceleration",
+          "f": 0,
+          "i": 0,
+          "v2": [
+            0,
+            1
+          ],
+          "v3": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleRamjetConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.05,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
     "TNS_Affix_Ramjet_CoolingFasterRate_1": {
       "stacking": false,
       "ops": [
@@ -31354,6 +33846,318 @@
         }
       ]
     },
+    "TNS_Affix_Afterburner_MorePower_002pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleAfterburnerConfig",
+          "field": "AdditionalAcceleration",
+          "f": 1.25,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleAfterburnerConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.02,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Ramjet_MorePower_001pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleRamjetConfig",
+          "field": "AdditionalAcceleration",
+          "f": 0,
+          "i": 0,
+          "v2": [
+            0,
+            1
+          ],
+          "v3": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleRamjetConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.01,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Condition_Surging_IncreasePotency_005pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingAccelerationGain",
+          "f": 0,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingTopSpeedIncreaseMph",
+          "f": 0.05,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Condition_Surging_IncreasePotency_002pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingAccelerationGain",
+          "f": 0,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingTopSpeedIncreaseMph",
+          "f": 0.02,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Condition_Surging_IncreasePotency_001pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingAccelerationGain",
+          "f": 0,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingTopSpeedIncreaseMph",
+          "f": 0.01,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Condition_Surging_IncreasePotency_010pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingAccelerationGain",
+          "f": 0,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleThrustConfig",
+          "field": "SurgeOngoingTopSpeedIncreaseMph",
+          "f": 0.1,
+          "i": 2,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Stronger_Slipstreaming_005pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleDraftingConfig",
+          "field": "AdditionalAcceleration",
+          "f": 0.15,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleDraftingConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.05,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            1,
+            1,
+            1
+          ],
+          "pri": 0
+        }
+      ]
+    },
+    "TNS_Affix_Stronger_Slipstreaming_002pc": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "VectorAddMultiple",
+          "cfg": "VehicleDraftingConfig",
+          "field": "AdditionalAcceleration",
+          "f": 0.15,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatAddMultiple",
+          "cfg": "VehicleDraftingConfig",
+          "field": "TopSpeedIncreaseMph",
+          "f": 0.02,
+          "i": 0,
+          "v2": [
+            0,
+            0
+          ],
+          "v3": [
+            1,
+            1,
+            1
+          ],
+          "pri": 0
+        }
+      ]
+    },
     "TNS_Affix_Slipstream_ImprovedBuffs": {
       "stacking": false,
       "ops": [
@@ -31458,23 +34262,6 @@
       "stacking": false,
       "ops": [
         {
-          "op": "FloatSubtractMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 0.5,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
-        {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
           "field": "MalfunctionTimerMultiplier",
@@ -31496,23 +34283,6 @@
     "TNS_Affix_SysMalf_ShorterMalfunction_v2": {
       "stacking": false,
       "ops": [
-        {
-          "op": "FloatSubtractMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 0.666,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
         {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
@@ -32179,6 +34949,45 @@
         }
       ]
     },
+    "TNS_Trait_AbilityCooldownsReduced_Stackable_MP": {
+      "stacking": false,
+      "ops": [
+        {
+          "op": "FloatMultiply",
+          "cfg": "AbilityTuneConfig",
+          "field": "GlobalCooldownScale",
+          "f": 0.925,
+          "i": 0,
+          "v2": [
+            1,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 0
+        },
+        {
+          "op": "FloatNoSmallerThan",
+          "cfg": "AbilityTuneConfig",
+          "field": "GlobalCooldownScale",
+          "f": 0.15,
+          "i": 0,
+          "v2": [
+            1,
+            0
+          ],
+          "v3": [
+            0,
+            0,
+            0
+          ],
+          "pri": 100
+        }
+      ]
+    },
     "TNS_Trait_IncreasedTopSpeed": {
       "stacking": false,
       "ops": [
@@ -32538,23 +35347,6 @@
     "TNS_Trait_SysMalfFasterRecovery": {
       "stacking": false,
       "ops": [
-        {
-          "op": "FloatSubtractMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 0.5,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
         {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
@@ -33048,7 +35840,7 @@
         {
           "op": "IntAdd",
           "cfg": "CampaignTuneConfig",
-          "field": "CarryoverCreditsFlatBonus",
+          "field": "StartingCreditsBonus",
           "f": 0,
           "i": 1000,
           "v2": [
@@ -33087,7 +35879,7 @@
         {
           "op": "IntAdd",
           "cfg": "CampaignTuneConfig",
-          "field": "CarryoverCreditsFlatBonus",
+          "field": "StartingCreditsBonus",
           "f": 0,
           "i": 2000,
           "v2": [
@@ -33938,23 +36730,6 @@
       "stacking": false,
       "ops": [
         {
-          "op": "FloatAddMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 2,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
-        {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
           "field": "MalfunctionTimerMultiplier",
@@ -33977,23 +36752,6 @@
       "stacking": false,
       "ops": [
         {
-          "op": "FloatAddMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 4,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
-        {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
           "field": "MalfunctionTimerMultiplier",
@@ -34015,23 +36773,6 @@
     "TNS_Favour_Mercenary_3": {
       "stacking": false,
       "ops": [
-        {
-          "op": "FloatAddMultiple",
-          "cfg": "VehicleConditionConfig",
-          "field": "MalfunctionDuration",
-          "f": 9,
-          "i": 0,
-          "v2": [
-            0,
-            0
-          ],
-          "v3": [
-            0,
-            0,
-            0
-          ],
-          "pri": 0
-        },
         {
           "op": "FloatMultiply",
           "cfg": "VehicleConditionConfig",
@@ -34963,7 +37704,46 @@
         "AFX_Afterburner_CooledSavesFuel_v4",
         "AFX_Surging_AfterburnerMoreDuration_v2",
         "AFX_Surging_AfterburnerMoreDuration_v3",
-        "AFX_Surging_AfterburnerMoreDuration_v4"
+        "AFX_Surging_AfterburnerMoreDuration_v4",
+        "AFX_Slipstream_stackingSurgingPotency_v1",
+        "AFX_Slipstream_stackingSurgingPotency_v2",
+        "AFX_Slipstream_stackingSurgingPotency_v3",
+        "AFX_Slipstream_stackingRamjetPower_v1",
+        "AFX_Slipstream_stackingRamjetPower_v2",
+        "AFX_Slipstream_stackingRamjetPower_v3",
+        "AFX_Slipstream_stackingRamjetPower_v4",
+        "AFX_Slipstream_stackingAfterburnerPower_v1",
+        "AFX_Slipstream_stackingAfterburnerPower_v2",
+        "AFX_Slipstream_stackingAfterburnerPower_v3",
+        "AFX_Slipstream_stackingAfterburnerPower_v4",
+        "AFX_Slipstream_stackingincreasePotency_v1",
+        "AFX_Slipstream_stackingincreasePotency_v2",
+        "AFX_Slipstream_stackingincreasePotency_v3",
+        "AFX_Slipstream_stackingincreasePotency_v4",
+        "AFX_Overcharged_increaseSpeed_v1",
+        "AFX_Overcharged_increaseSpeed_v2",
+        "AFX_Overcharged_increaseSpeed_v3",
+        "AFX_Overcharged_increaseSpeed_v4",
+        "AFX_Slipstream_gainShielded",
+        "AFX_Surging_gainOnImpact",
+        "AFX_Slipstream_ResetRamjet",
+        "AFX_Afterburner_OverchargedAfterFullUse",
+        "AFX_Afterburner_SurgingAfterFullUse_v1",
+        "AFX_Afterburner_SurgingAfterFullUse_v2",
+        "AFX_Afterburner_SurgingAfterFullUse_v3",
+        "AFX_Position_increasedRamjetPower",
+        "AFX_Position_increasedAfterburnerPower",
+        "AFX_Position_increasedSpeed",
+        "AFX_Slipstream_gainOvercharge",
+        "AFX_Slipstream_stackingSpeed_v1",
+        "AFX_Slipstream_stackingSpeed_v2",
+        "AFX_Slipstream_stackingSpeed_v3",
+        "AFX_Slipstream_stackingSpeed_v4",
+        "AFX_Afterburner_ReadyRamjetOnFullUse",
+        "AFX_Slipstream_rechargeEnergy_v1",
+        "AFX_Slipstream_rechargeEnergy_v2",
+        "AFX_Slipstream_rechargeEnergy_v3",
+        "AFX_Slipstream_rechargeEnergy_v4"
       ],
       "Common": [
         "AFX_Ability_FasterCooldown_v1",
@@ -35004,7 +37784,13 @@
         "AFX_Afterburner_CooledSavesFuel_v1",
         "AFX_Concussion_ClearQuicklyAndGainSpeed_v1",
         "AFX_Surging_AfterburnerMoreDuration_v1",
-        "AFX_Concussed_gainSurge_v1"
+        "AFX_Concussed_gainSurge_v1",
+        "AFX_Slipstream_stackingRamjetPower_v1",
+        "AFX_Slipstream_stackingAfterburnerPower_v1",
+        "AFX_Slipstream_stackingincreasePotency_v1",
+        "AFX_Overcharged_increaseSpeed_v1",
+        "AFX_Slipstream_stackingSpeed_v1",
+        "AFX_Slipstream_rechargeEnergy_v1"
       ],
       "Rare": [
         "AFX_Ability_FasterCooldown_v2",
@@ -35091,7 +37877,20 @@
         "AFX_Afterburner_OverheatIncreasesPowerUntilCrash_v1",
         "AFX_Ability_IncreaseAfterburnerRegen",
         "AFX_Concussed_gainSurge_v2",
-        "AFX_Surging_AfterburnerMoreDuration_v2"
+        "AFX_Surging_AfterburnerMoreDuration_v2",
+        "AFX_Slipstream_stackingSurgingPotency_v1",
+        "AFX_Slipstream_stackingRamjetPower_v2",
+        "AFX_Slipstream_stackingAfterburnerPower_v2",
+        "AFX_Slipstream_stackingincreasePotency_v2",
+        "AFX_Overcharged_increaseSpeed_v2",
+        "AFX_Surging_gainOnImpact",
+        "AFX_Afterburner_SurgingAfterFullUse_v1",
+        "AFX_Position_increasedRamjetPower",
+        "AFX_Position_increasedAfterburnerPower",
+        "AFX_Position_increasedSpeed",
+        "AFX_Slipstream_stackingSpeed_v2",
+        "AFX_Afterburner_ReadyRamjetOnFullUse",
+        "AFX_Slipstream_rechargeEnergy_v2"
       ],
       "Epic": [
         "AFX_Ability_FasterCooldown_v3",
@@ -35162,7 +37961,19 @@
         "AFX_Concussed_gainSurge_v3",
         "AFX_Surging_ResetRamjet",
         "AFX_Afterburner_OverheatIncreasesPowerUntilCrash_v2",
-        "AFX_Surging_AfterburnerMoreDuration_v3"
+        "AFX_Surging_AfterburnerMoreDuration_v3",
+        "AFX_Slipstream_stackingSurgingPotency_v2",
+        "AFX_Slipstream_stackingRamjetPower_v3",
+        "AFX_Slipstream_stackingAfterburnerPower_v3",
+        "AFX_Slipstream_stackingincreasePotency_v3",
+        "AFX_Overcharged_increaseSpeed_v3",
+        "AFX_Slipstream_gainShielded",
+        "AFX_Slipstream_ResetRamjet",
+        "AFX_Afterburner_OverchargedAfterFullUse",
+        "AFX_Afterburner_SurgingAfterFullUse_v2",
+        "AFX_Slipstream_gainOvercharge",
+        "AFX_Slipstream_stackingSpeed_v3",
+        "AFX_Slipstream_rechargeEnergy_v3"
       ],
       "Legendary": [
         "AFX_Ability_GainShielded_v2",
@@ -35212,7 +38023,15 @@
         "AFX_Slipstream_gainSurging_v3",
         "AFX_Afterburner_OverheatIncreasesPowerUntilCrash_v3",
         "AFX_Afterburner_CooledSavesFuel_v4",
-        "AFX_Surging_AfterburnerMoreDuration_v4"
+        "AFX_Surging_AfterburnerMoreDuration_v4",
+        "AFX_Slipstream_stackingSurgingPotency_v3",
+        "AFX_Slipstream_stackingRamjetPower_v4",
+        "AFX_Slipstream_stackingAfterburnerPower_v4",
+        "AFX_Slipstream_stackingincreasePotency_v4",
+        "AFX_Overcharged_increaseSpeed_v4",
+        "AFX_Afterburner_SurgingAfterFullUse_v3",
+        "AFX_Slipstream_stackingSpeed_v4",
+        "AFX_Slipstream_rechargeEnergy_v4"
       ],
       "Faulty": [
         "AFX_Faulty_Ability_LongerCooldown_v1",
@@ -35305,7 +38124,15 @@
         "AFX_Takedown_IncreaseSpeedStat_v4",
         "AFX_Slipstream_gainSurging_v3",
         "AFX_Afterburner_OverheatIncreasesPowerUntilCrash_v3",
-        "AFX_Afterburner_CooledSavesFuel_v4"
+        "AFX_Afterburner_CooledSavesFuel_v4",
+        "AFX_Slipstream_stackingSurgingPotency_v3",
+        "AFX_Slipstream_stackingRamjetPower_v4",
+        "AFX_Slipstream_stackingAfterburnerPower_v4",
+        "AFX_Slipstream_stackingincreasePotency_v4",
+        "AFX_Overcharged_increaseSpeed_v4",
+        "AFX_Afterburner_SurgingAfterFullUse_v3",
+        "AFX_Slipstream_stackingSpeed_v4",
+        "AFX_Slipstream_rechargeEnergy_v4"
       ],
       "BadExperimental": [
         "AFX_Faulty_Ability_LongerCooldown_v1",
@@ -35476,7 +38303,7 @@
             "name": "Spend time at exceptionally high speeds.",
             "units": "s",
             "target": 30,
-            "perUnit": 65
+            "perUnit": 45
           },
           {
             "id": "SPON_PvP_Contract_S1_C4",
@@ -35586,7 +38413,7 @@
           {
             "id": "SPON_PvP_Contract_S3_C5",
             "name": "Perform Advanced Maneuvers.",
-            "units": "Special Corners",
+            "units": "Advanced Maneuvers",
             "target": null,
             "perUnit": 70
           },
@@ -37527,6 +40354,222 @@
         "AFX_Faulty_Ramjet_HeatIncrease_v2"
       ],
       "abilities": [],
+      "ramjet": true,
+      "authoredStats": false
+    },
+    {
+      "id": "EVT_ARC_TMR_PLANE_BGL_Plane_FWD_Exp0",
+      "name": "Gran Prix",
+      "desc": "Set a record time as Mawhonic.",
+      "category": "Exp0",
+      "type": "TeamRace",
+      "vehicle": "Plane",
+      "planet": "Tatooine",
+      "track": "Mos Espa Speedway",
+      "laps": null,
+      "colour": "C8763F",
+      "lock": "Earn Bronze on Hope of the Toong.",
+      "lockedBy": null,
+      "medals": [
+        152,
+        161,
+        176
+      ],
+      "levels": {
+        "Cornering": 0,
+        "Acceleration": 2,
+        "Resilience": 1,
+        "Boost": 0,
+        "AbilityUsage": 0,
+        "Advanced": 0
+      },
+      "parts": [],
+      "abilities": [],
+      "ramjet": false,
+      "authoredStats": true
+    },
+    {
+      "id": "EVT_ARC_TMR_PLANE_SPA_Plane_FWD_Exp0",
+      "name": "Nosaurian Pride",
+      "desc": "Set a record time as Clegg Holdfast.",
+      "category": "Exp0",
+      "type": "TeamRace",
+      "vehicle": "Plane",
+      "planet": "Crait",
+      "track": "Quadinaros' Revenge",
+      "laps": 2,
+      "colour": "CE454C",
+      "lock": "Earn Bronze on Gran Prix.",
+      "lockedBy": null,
+      "medals": [
+        151,
+        160,
+        175
+      ],
+      "levels": {
+        "Cornering": 0,
+        "Acceleration": 2,
+        "Resilience": 1,
+        "Boost": 0,
+        "AbilityUsage": 0,
+        "Advanced": 0
+      },
+      "parts": [],
+      "abilities": [],
+      "ramjet": false,
+      "authoredStats": true
+    },
+    {
+      "id": "EVT_ARC_TT_CAR_COR_P2P_FWD_Exp0",
+      "name": "M-68 Landspeeder",
+      "desc": "Utilize Frozen to Surge like Han Solo.",
+      "category": "Exp0",
+      "type": "TimeTrial",
+      "vehicle": "Car",
+      "planet": "Ando Prime",
+      "track": "Mountain to Sea",
+      "laps": 1,
+      "colour": "101E34",
+      "lock": "Purchase the STAR WARS: Galactic Racer™ M-68 Landspeeder.",
+      "lockedBy": null,
+      "medals": [
+        109,
+        114,
+        135
+      ],
+      "levels": {
+        "Cornering": 4,
+        "Acceleration": 1,
+        "Resilience": 8,
+        "Boost": 7,
+        "AbilityUsage": 8,
+        "Advanced": 10
+      },
+      "parts": [
+        "AFX_Faulty_Frozen_LastsLonger",
+        "AFX_Faulty_Overheating_AppliesFrozen",
+        "AFX_Frozen_IncreaseSpeed",
+        "AFX_Frozen_PowerfulRamjet",
+        "AFX_Condition_Surging_IncreasedPotency_v3",
+        "AFX_Cooled_FastAbilityCooldown"
+      ],
+      "abilities": [
+        "BP_Ability_Surge",
+        "BP_Ability_Vent"
+      ],
+      "ramjet": true,
+      "authoredStats": false
+    },
+    {
+      "id": "EVT_ARC_TT_BIKE_HSK_B_FWD_Exp0",
+      "name": "M-337 Warrior",
+      "desc": "Consume full Afterburner to cut across acid.",
+      "category": "Exp0",
+      "type": "TimeTrial",
+      "vehicle": "Bike",
+      "planet": "Sentinel I",
+      "track": "Caustic Fields",
+      "laps": 2,
+      "colour": "D1C371",
+      "lock": "Purchase the STAR WARS: Galactic Racer™ M-337 Warrior Speeder Bike.",
+      "lockedBy": null,
+      "medals": [
+        92,
+        101,
+        118
+      ],
+      "levels": {
+        "Cornering": 9,
+        "Acceleration": 9,
+        "Resilience": 1,
+        "Boost": 8,
+        "AbilityUsage": 0,
+        "Advanced": 7
+      },
+      "parts": [
+        "AFX_Cooled_CorrodeProtection",
+        "AFX_Afterburner_CooledAfterFullUse_v3",
+        "AFX_Afterburner_FasterRecharge_v2"
+      ],
+      "abilities": [],
+      "ramjet": true,
+      "authoredStats": false
+    },
+    {
+      "id": "EVT_ARC_TT_SKIMMER_MAS_B_FWD_Exp0",
+      "name": "M-338 Tempest",
+      "desc": "Use Status Scrubber to carefully juggle Abilities.",
+      "category": "Exp0",
+      "type": "TimeTrial",
+      "vehicle": "Skimmer",
+      "planet": "Jakku",
+      "track": "Debris Dunes",
+      "laps": 2,
+      "colour": "C8763F",
+      "lock": "Purchase the STAR WARS: Galactic Racer™ M-338 Tempest Skim Speeder.",
+      "lockedBy": null,
+      "medals": [
+        88,
+        95,
+        110
+      ],
+      "levels": {
+        "Cornering": 8,
+        "Acceleration": 2,
+        "Resilience": 3,
+        "Boost": 7,
+        "AbilityUsage": 1,
+        "Advanced": 9
+      },
+      "parts": [
+        "AFX_Faulty_Ability_GainCorroded",
+        "AFX_Corrode_NoLongerChokes_v1",
+        "AFX_Ability_FasterCooldown_v4"
+      ],
+      "abilities": [
+        "BP_Ability_Repair_ExtraRepair",
+        "BP_Ability_VentV2",
+        "BP_Ability_Surge"
+      ],
+      "ramjet": true,
+      "authoredStats": false
+    },
+    {
+      "id": "EVT_ARC_TT_CAR_SPA_A_REV_Exp0",
+      "name": "M-336 Carmine",
+      "desc": "Consume full Afterburner to empower Ramjet.",
+      "category": "Exp0",
+      "type": "TimeTrial",
+      "vehicle": "Car",
+      "planet": "Crait",
+      "track": "Crimson Mines",
+      "laps": 2,
+      "colour": "CE454C",
+      "lock": "Purchase the STAR WARS: Galactic Racer™ M-336 Carmine Landspeeder.",
+      "lockedBy": null,
+      "medals": [
+        135,
+        142,
+        170
+      ],
+      "levels": {
+        "Cornering": 6,
+        "Acceleration": 3,
+        "Resilience": 6,
+        "Boost": 4,
+        "AbilityUsage": 5,
+        "Advanced": 5
+      },
+      "parts": [
+        "AFX_Afterburner_ReadyRamjetOnFullUse",
+        "AFX_Afterburner_CooledAfterFullUse_v2",
+        "AFX_Faulty_Afterburner_onEmptySysMalf",
+        "AFX_SysMalf_PowerfulRamjet"
+      ],
+      "abilities": [
+        "BP_Ability_Shield",
+        "BP_Ability_Vent_Auto"
+      ],
       "ramjet": true,
       "authoredStats": false
     }

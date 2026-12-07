@@ -10,6 +10,9 @@ import type { BuildOrder } from './order.ts';
 import type { IconName, PartId } from './types.ts';
 import { validateCommittedData } from './validate.ts';
 
+/** Parts in the export the legacy site was built from (game build Auto-386500). */
+const LEGACY_PART_COUNT = 300;
+
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 
 describe('committed game data', () => {
@@ -52,7 +55,14 @@ describe('committed game data', () => {
     // A link shared from the legacy site: gr2-m1… = Multiplayer, vehicle 1.
     expect(buildOrder.vehicles[1]).toBe('Bike');
     expect(buildOrder.slots).toEqual(['Cornering', 'Acceleration', 'Resilience', 'Boost', 'AbilityUsage', 'Advanced']);
-    expect(buildOrder.parts).toEqual(planner.affixes.map((p) => p.id));
+    // The legacy site's parts keep their positions: the 300 parts of the export it was built from, in that export's
+    // (alphabetical) order, come first, and parts added by later game updates follow them (ADR 0010).
+    const legacy = buildOrder.parts.slice(0, LEGACY_PART_COUNT);
+    expect(legacy).toEqual([...legacy].sort());
+    expect(legacy.at(-1)).toBe('AFX_Takedown_ResetHeat');
+    // every current part has exactly one position
+    expect(new Set(buildOrder.parts).size).toBe(buildOrder.parts.length);
+    for (const p of planner.affixes) expect(buildOrder.parts).toContain(p.id);
   });
 });
 

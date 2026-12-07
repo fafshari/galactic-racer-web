@@ -7,6 +7,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **minor** for new features and new game content
 - **patch** for fixes and corrections
 
+## [2.0.0] - 2026-12-07
+
+### Added
+
+- Game data from the **Speed Legends** update (game build Auto-399168), read with game mappings built fresh for this update.
+- 18 new parts, 40 rarities in all, for Multiplayer Tour and Campaign: the Slipstream parts (Pressurizing, Aerodynamic and more), the Pursuit parts, the Afterburner Cyclers, Overcharged Injectors and Surge Coupler.
+- Arcade: a **Speed Legends** tab with the two new Podracer events and the M-68, M-336 Carmine, M-337 Warrior and M-338 Tempest time trials.
+- New traits: Trapper now starts with Concussion Mine and Status Scrubber, and Tech Expert gains Adaptive Systems.
+
+### Changed
+
+- Bounce Back (Tenacious, Multiplayer Tour) increases Speed after a Crash reset instead of granting Surging.
+- Keep Your Cool works from fourth place or lower in Multiplayer Tour and sixth or lower in Campaign (was ninth).
+- Power to Thrusters lasts 15s (was 10s), and Combat Adrenaline also triggers when you cause a System Malfunction.
+- Feel, Don't Think's top-speed build-up runs on a 10s timer (was 5s).
+- The Broker's "exceptionally high speeds" contract pays 45 credits per second (was 65).
+- System Malfunction length effects (Underhanded Upperhand, System Degausser, Accelerated Recovery) now multiply the timer, as the game does.
+- Clandestine Aid's bonus credits are starting credits.
+
 ## [1.2.1] - 2026-11-13
 
 ### Fixed
@@ -100,6 +119,7 @@ First versioned release: the site rebuilt on Astro and Svelte and moved to Verce
 - Game data and icons datamined from the game files, with the fan-made, not-affiliated notice on every page.
 - Open source under the MIT license.
 
+[2.0.0]: https://github.com/fafshari/galactic-racer-web/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/fafshari/galactic-racer-web/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/fafshari/galactic-racer-web/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/fafshari/galactic-racer-web/compare/v1.1.2...v1.1.3
