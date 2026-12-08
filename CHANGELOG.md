@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Planner: a part's situational effect is now a count you set, such as the Pressurizing parts, Spark Plugs or Repulsormod, unless it only applies while something lasts ("while Overcharged"). Effects not known to stack are marked **May stack**.
+- Planner: a part's situational effect is now a count you set, such as the Pressurizing parts, Spark Plugs or Repulsormod, unless it only applies while something lasts ("while Overcharged"). Effects not known to stack are marked **May stack**. ([#33](https://github.com/fafshari/galactic-racer-web/pull/33))
 
 ## [2.0.0] - 2026-12-07
 
