@@ -11,8 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Planner: the **Add a part** drawer stays open after each part, so you can add several in a row, and it shows how many part slots are used.
-- Planner: parts already in your build show green with **✓ In build** in the part picker.
+- Planner: the **Add a part** drawer stays open after each part, so you can add several in a row, and it shows how many part slots are used. ([#32](https://github.com/fafshari/galactic-racer-web/pull/32))
+- Planner: parts already in your build show green with **✓ In build** in the part picker. ([#32](https://github.com/fafshari/galactic-racer-web/pull/32))
 
 ## [2.0.0] - 2026-12-07
 
