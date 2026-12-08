@@ -14,11 +14,16 @@
     /** Makes the whole card pick the part, strip included; the strip's own controls still work. */
     onselect?: () => void;
     disabled?: boolean;
+    /**
+     * Already in the build: a green border and tint, and it can't be picked again. It stays focusable (aria-disabled),
+     * so focus doesn't drop out of a picker when the card just picked turns owned.
+     */
+    owned?: boolean;
     /** The strip under the card: rarity chips, a status or a button. Hidden when it renders nothing. */
     footer?: Snippet;
   }
 
-  const { part, name = part.name, situational = false, onselect, disabled = false, footer }: Props = $props();
+  const { part, name = part.name, situational = false, onselect, disabled = false, owned = false, footer }: Props = $props();
   const art = $derived(iconUrl(part.art));
   const rarity = $derived(part.rarity.toLowerCase());
 </script>
@@ -33,9 +38,16 @@
   <span class="desc"><KeywordText text={part.desc} keywords={part.hl} /></span>
 {/snippet}
 
-<article class={['part-card', `-${rarity}`, disabled && '-disabled']}>
+<article class={['part-card', `-${rarity}`, owned ? '-owned' : disabled && '-disabled']}>
   {#if onselect}
-    <button type="button" class="face" {disabled} onclick={onselect} aria-label={`Add ${part.name}`}>{@render face()}</button>
+    <button
+      type="button"
+      class="face"
+      disabled={disabled && !owned}
+      aria-disabled={owned ? 'true' : undefined}
+      onclick={() => { if (!owned) onselect(); }}
+      aria-label={`Add ${part.name}`}>{@render face()}</button
+    >
   {:else}
     <div class="face">{@render face()}</div>
   {/if}
@@ -65,12 +77,18 @@
     &.-legendary { --rarity: var(--color-rarity-legendary); }
     &.-faulty { --rarity: var(--color-down); }
 
-    &:has(> button.face:hover:not(:disabled)) {
+    &:has(> button.face:hover:not(:disabled, [aria-disabled='true'])) {
       border-color: var(--color-mustard);
     }
 
     &.-disabled > .face {
       opacity: 0.5;
+    }
+
+    // already in the build: green, the colour of an improvement
+    &.-owned {
+      border-color: var(--color-up);
+      background: color-mix(in srgb, var(--color-up) 30%, var(--color-teal));
     }
   }
 
@@ -96,11 +114,11 @@
       content: '';
     }
 
-    &:is(button):hover:not(:disabled) .name {
+    &:is(button):hover:not(:disabled, [aria-disabled='true']) .name {
       color: var(--color-mustard);
     }
 
-    &:is(button):disabled {
+    &:is(button):is(:disabled, [aria-disabled='true']) {
       cursor: default;
     }
   }

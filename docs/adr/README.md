@@ -33,6 +33,7 @@ Each file records one decision: the context, what we chose, and what follows fro
 | [0018](0018-versioning-and-changelog.md) | Version the site and keep a changelog | Accepted |
 | [0019](0019-arcade-vehicles.md) | Arcade vehicles page | Accepted |
 | [0020](0020-count-part-effects-by-default.md) | Count part effects unless the data says they can't stack | Accepted |
+| [0021](0021-parts-drawer-stays-open.md) | The parts drawer stays open after a pick | Accepted |
 
 ## Template
 
