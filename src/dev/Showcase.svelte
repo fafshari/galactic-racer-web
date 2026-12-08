@@ -209,7 +209,8 @@
             {#snippet footer()}<RarityToggle value={part.rarity === 'Faulty' ? 'Common' : part.rarity} {available} onchange={setRarity} />{/snippet}
           </PartCard>
         {/if}
-        {#if landings}<PartCard part={landings} situational disabled onselect={noop}>{#snippet footer()}<span>In build</span>{/snippet}</PartCard>{/if}
+        {#if landings}<PartCard part={landings} situational disabled owned onselect={noop}>{#snippet footer()}<span>✓ In build</span>{/snippet}</PartCard>{/if}
+        {#if part}<PartCard {part} name="Afterburner Efficiency" disabled onselect={noop}>{#snippet footer()}<span>Slots full</span>{/snippet}</PartCard>{/if}
       </div>
     </article>
     <article class="specimen">

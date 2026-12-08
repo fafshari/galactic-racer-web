@@ -40,7 +40,12 @@ test('build a part in: add from the drawer, count its procs, change rarity, copy
   const drawer = page.getByRole('dialog', { name: 'Add a part' });
   await drawer.getByRole('searchbox', { name: 'Search parts' }).fill('calibrating');
   await drawer.getByRole('button', { name: 'Add Calibrating Landings I', exact: true }).click();
-  await expect(drawer).not.toBeVisible(); // closes after the pick
+  // the parts drawer stays open for more picks (ADR 0021), and says how many slots are used
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByText('1 of 10 part slots used', { exact: false })).toBeVisible();
+  await expect(drawer.getByRole('button', { name: 'Add Calibrating Landings I', exact: true })).toBeFocused(); // focus stays put
+  await page.keyboard.press('Escape');
+  await expect(drawer).not.toBeVisible();
   await expect(opener).toBeFocused();
 
   await page.getByRole('spinbutton', { name: /Calibrating Landings I/ }).fill('4');
@@ -57,18 +62,37 @@ test('build a part in: add from the drawer, count its procs, change rarity, copy
   expect(copied).toMatch(/#gr2-m106475806\.[0-9a-z]{2}$/);
 });
 
-test('one rarity per part family: an owned family shows as in build', async ({ page }) => {
+test('one rarity per part family: an owned family shows green as in build, and more parts can be added', async ({ page }) => {
   await page.goto(`/#${SHARED}`);
   await ready(page);
   await page.getByRole('button', { name: 'Add part' }).click();
   const drawer = page.getByRole('dialog', { name: 'Add a part' });
-  await drawer.getByRole('searchbox', { name: 'Search parts' }).fill('Afterburner Efficiency');
+  const search = drawer.getByRole('searchbox', { name: 'Search parts' });
+  await search.fill('Afterburner Efficiency');
   await drawer.getByRole('button', { name: 'Add Afterburner Efficiency I', exact: true }).click();
-  await page.getByRole('button', { name: 'Add part' }).click();
-  await drawer.getByRole('searchbox', { name: 'Search parts' }).fill('Afterburner Efficiency');
   const card = drawer.locator('.part-card').filter({ hasText: 'In build' });
   await expect(card).toHaveCount(1);
-  await expect(card.getByRole('button', { name: /^Add Afterburner Efficiency/ })).toBeDisabled();
+  await expect(card).toHaveClass(/-owned/);
+  await expect(card).toHaveCSS('border-top-color', await page.evaluate(() => {
+    // the --color-up token, resolved to rgb() the way computed styles report it
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--color-up)';
+    document.body.append(probe);
+    const c = getComputedStyle(probe).color;
+    probe.remove();
+    return c;
+  }));
+  const owned = card.getByRole('button', { name: /^Add Afterburner Efficiency/ });
+  await expect(owned).toBeDisabled();
+  await owned.click({ force: true }); // clicking it again adds nothing
+  await expect(drawer.getByText('1 of 10 part slots used', { exact: false })).toBeVisible();
+
+  // a second part, in the same visit to the drawer
+  await search.fill('Ability Catalyst');
+  await drawer.getByRole('button', { name: 'Add Ability Catalyst', exact: true }).click();
+  await expect(drawer.getByText('2 of 10 part slots used', { exact: false })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.part-row')).toHaveCount(2);
 });
 
 test('part cards: the whole card adds the part, and single-rarity parts show every rarity with the others off', async ({ page }) => {
@@ -94,7 +118,7 @@ test('part cards: the whole card adds the part, and single-rarity parts show eve
   const strip = await card.locator('.strip').boundingBox();
   if (!strip) throw new Error('no strip');
   await page.mouse.click(strip.x + 6, strip.y + strip.height / 2);
-  await expect(drawer).toBeHidden();
+  await expect(drawer).toBeVisible(); // the parts drawer stays open (ADR 0021)
   await expect(page.locator('.part-row').filter({ hasText: 'Ability Catalyst' })).toHaveCount(1);
 });
 
@@ -195,6 +219,7 @@ test('What changes keeps labels readable next to long values', async ({ page }) 
   const drawer = page.getByRole('dialog', { name: 'Add a part' });
   await drawer.getByRole('searchbox', { name: 'Search parts' }).fill('Ability Catalyst');
   await drawer.getByRole('button', { name: 'Add Ability Catalyst', exact: true }).click();
+  await page.keyboard.press('Escape'); // the parts drawer stays open after a pick (ADR 0021)
   await page.getByRole('spinbutton', { name: /Ability Catalyst/ }).fill('2');
   await expect(page.locator('.change-row').filter({ hasText: 'Refill time' })).toBeVisible();
   const narrowest = await page.locator('.change-row .field').evaluateAll((els) => Math.min(...els.map((e) => e.getBoundingClientRect().width)));

@@ -1,6 +1,6 @@
 # 0012. Build overview with slide-over drawer pickers
 
-- Status: Accepted
+- Status: Accepted; the parts drawer no longer closes after a pick (superseded for parts by [0021](0021-parts-drawer-stays-open.md))
 - Date: 2026-11-01
 
 ## Context

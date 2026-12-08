@@ -71,7 +71,7 @@ From [ADR 0012](docs/adr/0012-build-overview-ux.md): the build page becomes an *
 - the four ability slots
 - installed parts
 
-The **readout** sits in a column beside it. Clicking a slot or "Add part" opens a **slide-over drawer** picker instead of long lists. **The drawer closes after every selection.** On phones the columns stack and the drawer becomes a full-screen bottom sheet. The tour simulator gets the same overhaul.
+The **readout** sits in a column beside it. Clicking a slot or "Add part" opens a **slide-over drawer** picker instead of long lists. **The drawer closes after every selection, except the parts drawer, which stays open so several parts can be added ([ADR 0021](docs/adr/0021-parts-drawer-stays-open.md)).** On phones the columns stack and the drawer becomes a full-screen bottom sheet. The tour simulator gets the same overhaul.
 
 The `/components` showcase is **development only**: the route is injected for `astro dev` and never built for production.
 
@@ -258,7 +258,7 @@ Showcased at `/components` under `npm run dev`. Every new component, and every n
 ## Build planner
 
 `src/pages/index.astro` mounts `BuildPlanner` (`client:load`). The island only holds the build and wires components together; every rule is a pure function in `src/lib/planner/actions.ts`, tested in `planner.test.ts`. Behaviour to keep:
-- **Picking:** the drawer closes after every pick, and focus returns to what opened it.
+- **Picking:** the drawer closes after every pick, and focus returns to what opened it. The parts drawer is the exception (ADR 0021): it stays open after each add, its count line shows the slots used, and owned parts show green ("✓ In build", `PartCard owned`, focusable via `aria-disabled`).
 - **Rarity:**
   - One rarity per part family: an owned family's card shows "In build".
   - Changing an installed part's rarity moves its situational counts to the new part.
