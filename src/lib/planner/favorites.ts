@@ -87,10 +87,11 @@ export const isFavorite = (list: readonly Favorite[], b: Build): boolean => {
 /**
  * A build with every on/off situational effect triggered: the most it can reach without counting anything. Effects
  * counted per trigger, per second or per opponent hit stay at zero, since there's no single number to pick for them.
+ * Part effects counted only because stacking is unconfirmed (ADR 0020) are triggered once, as on/off effects are.
  */
 export function allTriggered(data: PlannerData, b: Build): Build {
   const plain = { ...b, active: {} };
-  const onOff = evaluate(data, plain).conditionals.filter((c) => !c.repeatable && c.perSecond === undefined);
+  const onOff = evaluate(data, plain).conditionals.filter((c) => (!c.repeatable || c.unconfirmed) && c.perSecond === undefined);
   return { ...plain, active: Object.fromEntries(onOff.map((c) => [c.key, true as const])) };
 }
 

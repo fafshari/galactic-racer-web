@@ -37,6 +37,12 @@ describe('SituationalEffect', () => {
     expect(screen.getByText('Burning + Ramjet ready')).toBeTruthy();
   });
 
+  it('says an effect only may stack when its stacking is unconfirmed, and shows a saved checkbox as 1', () => {
+    render(SituationalEffect, { owner: 'Pressurizing Drive I', desc: 'Every 10s of continuous Slipstreaming, slightly increases Speed.', repeatable: true, unconfirmed: true, value: true, onchange: vi.fn() });
+    expect(screen.getByText('May stack: set how many times it triggers. Every 10s of continuous Slipstreaming, slightly increases Speed.')).toBeTruthy();
+    expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: /Pressurizing Drive I/ }).value).toBe('1');
+  });
+
   it('counts a time-based effect in seconds', async () => {
     const onchange = vi.fn();
     render(SituationalEffect, { owner: 'Potential Energy (trait)', repeatable: false, perSecond: 'airborne', value: undefined, onchange });

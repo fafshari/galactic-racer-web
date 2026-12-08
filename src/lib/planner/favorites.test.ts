@@ -54,9 +54,18 @@ describe('favourites', () => {
     const b = allTriggered(planner, { ...shared, parts: planner.affixes.filter((p) => ['Lethal Velocity IV', 'Afterburner Thermalizer'].includes(p.name)).map((p) => p.id) });
     const all = evaluate(planner, { ...b, active: {} }).conditionals;
     const onOff = all.filter((c) => !c.repeatable && c.perSecond === undefined).map((c) => c.key);
-    const counted = all.filter((c) => c.repeatable).map((c) => c.key);
+    const counted = all.filter((c) => c.repeatable && !c.unconfirmed).map((c) => c.key);
     expect(Object.keys(b.active).sort()).toEqual(onOff.sort());
     expect(counted.length).toBeGreaterThan(0);
     for (const k of counted) expect(b.active[k]).toBeUndefined();
+  });
+
+  it('trigger part effects counted only because stacking is unconfirmed once, so favourite speeds stay as they were', () => {
+    const spark = planner.affixes.find((p) => p.name === 'Spark Plugs II');
+    if (!spark) throw new Error('no Spark Plugs II');
+    const b = allTriggered(planner, { ...shared, parts: [spark.id] });
+    const unconfirmed = evaluate(planner, { ...b, active: {} }).conditionals.filter((c) => c.unconfirmed);
+    expect(unconfirmed.length).toBeGreaterThan(0);
+    for (const c of unconfirmed) expect(b.active[c.key]).toBe(true);
   });
 });

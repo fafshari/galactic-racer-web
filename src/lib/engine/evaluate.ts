@@ -19,6 +19,11 @@ export interface Conditional {
   effect?: Effect;
   /** Counted per trigger (a number) rather than on/off. */
   repeatable: boolean;
+  /**
+   * Counted although the data doesn't confirm repeats stack: a part's event effect that the data neither marks as
+   * re-arming nor as a state or once-only (ADR 0020). The player tries it in game; untouched it counts zero.
+   */
+  unconfirmed: boolean;
   /** Counted in seconds of something (e.g. "airborne"): it stacks once per second spent doing it. */
   perSecond?: string;
   /** Power it adds each time it's counted, when it isn't in a tuneset (a blast's Power per opponent hit). */
@@ -34,6 +39,14 @@ function timedActivity(requires: readonly Requirement[]): string | undefined {
     return m?.[1]?.toLowerCase() ?? 'performing it';
   }
   return undefined;
+}
+
+/**
+ * A rule whose requirement is a state the game holds the effect for ("while Overcharged", "while airborne", "while in
+ * position N or lower"): the game's Tracked* requirement types. Holding a state can't stack, so it stays on/off.
+ */
+function isState(r: Rule): boolean {
+  return r.requires.some((q) => q.type.startsWith('Tracked'));
 }
 
 export interface SourcedOp {
@@ -80,24 +93,29 @@ export function collect(data: PlannerData, build: Build): Collected {
       }
     }
   };
-  const addRules = (owner: string, ownerLabel: string, rules: readonly Rule[], desc: string): void => {
+  const addRules = (owner: string, ownerLabel: string, rules: readonly Rule[], desc: string, part = false): void => {
     rules.forEach((r, ri) => {
       const always = !r.requires.length;
       const key = `${owner}#${ri}`;
       // A requirement that resets after firing ("every takedown") re-arms, so its effect stacks per trigger.
-      const repeatable = !r.once && (r.repeat === true || r.requires.some((q) => q.props.ResetOnCompletion === true));
+      const confirmed = !r.once && (r.repeat === true || r.requires.some((q) => q.props.ResetOnCompletion === true));
+      // A part's other event effects are counted too, unless the data marks them once-only or as a state it holds
+      // (ADR 0020): whether they stack is left for the player to try.
+      const countable = (tracked: boolean): boolean => part && !r.once && !tracked && !isState(r);
       if (r.tunesets.length) {
         if (always) r.tunesets.forEach((t) => { addTuneset(t, 1, ownerLabel, null); });
         else {
           const timed = r.once ? undefined : timedActivity(r.requires);
-          conditionals.push({ key, owner: ownerLabel, desc, requires: r.requires, kind: 'rule', repeatable, ...(timed ? { perSecond: timed } : {}) });
+          const unconfirmed = !confirmed && !timed && countable(false);
+          conditionals.push({ key, owner: ownerLabel, desc, requires: r.requires, kind: 'rule', repeatable: confirmed || unconfirmed, unconfirmed, ...(timed ? { perSecond: timed } : {}) });
           r.tunesets.forEach((t) => { addTuneset(t, 1, ownerLabel, key, times(key)); });
         }
       }
       r.effects.forEach((e, ei) => {
         if (!e.tunesets.length) return;
         const ek = `${key}.e${ei}`;
-        conditionals.push({ key: ek, owner: ownerLabel, desc, requires: r.requires, effect: e, kind: 'effect', repeatable });
+        const unconfirmed = !confirmed && countable(e.tracked);
+        conditionals.push({ key: ek, owner: ownerLabel, desc, requires: r.requires, effect: e, kind: 'effect', repeatable: confirmed || unconfirmed, unconfirmed });
         e.tunesets.forEach((t) => { addTuneset(t, 1, ownerLabel, ek, times(ek)); });
       });
     });
@@ -122,7 +140,7 @@ export function collect(data: PlannerData, build: Build): Collected {
   }
   for (const id of build.parts) {
     const a = data.affixes.find((x) => x.id === id);
-    if (a) addRules(id, a.name, a.rules, a.desc);
+    if (a) addRules(id, a.name, a.rules, a.desc, true);
   }
   for (const id of build.favours) {
     const f = data.favours.find((x) => x.id === id);
@@ -133,20 +151,20 @@ export function collect(data: PlannerData, build: Build): Collected {
     if (!ab) continue;
     ab.tunesets.forEach((t, ti) => {
       const key = `${id}#t${ti}`;
-      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'ability', repeatable: true });
+      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'ability', repeatable: true, unconfirmed: false });
       addTuneset(t, 1, ab.name, key, times(key));
     });
     // Not in the legacy planner (ADR 0009): what the ability does to your own vehicle while it's active, and a
     // blast's Power per opponent hit. Both only count when ticked, so an untouched build is unchanged.
     if (ab.activation !== null) {
       const key = `${id}#active`;
-      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'active', repeatable: false });
+      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'active', repeatable: false, unconfirmed: false });
       addTuneset(ab.activation, 1, `${ab.name} (active)`, key, times(key));
     }
     const perVictim = ab.config.PowerIncreasePerVictim;
     if (typeof perVictim === 'number' && perVictim > 0) {
       const key = `${id}#victims`;
-      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'victims', repeatable: true, power: perVictim });
+      conditionals.push({ key, owner: ab.name, desc: ab.desc, kind: 'victims', repeatable: true, unconfirmed: false, power: perVictim });
       const op: TuneOp = { op: 'IntAdd', cfg: 'VehicleGameplayConfig', field: 'Power', f: 0, i: perVictim, v2: [0, 0], v3: [0, 0, 0], pri: 0 };
       for (let k = 0; k < times(key); k++) ops.push({ op, steps: 1, source: `${ab.name} (opponents hit)`, cond: key });
     }

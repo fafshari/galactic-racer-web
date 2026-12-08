@@ -8,6 +8,8 @@
     desc?: string;
     /** Counted per trigger (a number) instead of on/off. */
     repeatable: boolean;
+    /** Counted although it isn't known whether repeats stack (ADR 0020): the note says so instead of "Stacks". */
+    unconfirmed?: boolean;
     /** Counted in seconds of something instead, e.g. "airborne". */
     perSecond?: string;
     /** When it applies, in plain words ("Burning + Ramjet ready"), where the description alone doesn't say. */
@@ -19,10 +21,12 @@
   }
 
   const MAX_TIMES = 50;
-  const { owner, desc, repeatable, perSecond, when, countLabel, value, onchange }: Props = $props();
+  const { owner, desc, repeatable, unconfirmed = false, perSecond, when, countLabel, value, onchange }: Props = $props();
   const counted = $derived(repeatable || perSecond !== undefined);
   // timed and counted effects say what they count beside the field, so only per-trigger effects need the note
-  const stacks = $derived(repeatable && !perSecond && !countLabel ? 'Stacks each time it triggers.' : '');
+  const stacks = $derived(
+    repeatable && !perSecond && !countLabel ? (unconfirmed ? 'May stack: set how many times it triggers.' : 'Stacks each time it triggers.') : '',
+  );
   const id = $props.id();
   const detail = $derived([stacks, desc ?? ''].filter(Boolean).join(' '));
   const described = $derived([when && `${id}-when`, detail && `${id}-detail`].filter(Boolean).join(' ') || undefined);

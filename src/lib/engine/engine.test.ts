@@ -99,6 +99,32 @@ describe('engine (legacy cases)', () => {
     const r = evaluate(planner, build({ parts: [id], active: { [c.key]: 3 } }));
     expect(asModifier(first(row(r, 'VehicleGameplayConfig.Power'))).add).toBe(15);
   });
+
+  // ADR 0020: a part's event effect is counted unless the data marks it once-only or as a state ("while ...").
+  it('counts a part effect whose stacking is unconfirmed, and keeps a while-state on/off', () => {
+    const conds = (name: string) => evaluate(planner, build({ parts: [part(name)] })).conditionals;
+    expect(conds('Lethal Velocity IV').map((c) => [c.repeatable, c.unconfirmed])).toEqual([[true, false]]);
+    for (const name of ['Pressurizing Drive I', 'Spark Plugs II']) {
+      const c = conds(name);
+      expect(c.length).toBeGreaterThan(0);
+      for (const x of c) expect([x.repeatable, x.unconfirmed]).toEqual([true, true]);
+    }
+    for (const name of ['Overcharged Injectors I', 'Pursuit Velocity', 'Slipstream Intakes']) {
+      for (const x of conds(name)) expect([x.repeatable, x.unconfirmed]).toEqual([false, false]);
+    }
+    // counted like any other: 3 Pressurizing Drive triggers = +3 Power
+    const id = part('Pressurizing Drive I');
+    const c = conds('Pressurizing Drive I')[0];
+    if (!c) throw new Error('no conditional');
+    const r = evaluate(planner, build({ parts: [id], active: { [c.key]: 3 } }));
+    expect(asModifier(first(row(r, 'VehicleGameplayConfig.Power'))).add).toBe(3);
+  });
+
+  it('keeps traits and favours as the data says: no unconfirmed counts outside parts', () => {
+    for (const s of planner.styles) {
+      for (const c of evaluate(planner, build({ style: s.id, abilities: [...s.abilities] })).conditionals) expect(c.unconfirmed).toBe(false);
+    }
+  });
 });
 
 describe('engine (speed procs feed Power, ADR 0009)', () => {

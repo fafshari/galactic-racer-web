@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The Broker's "exceptionally high speeds" contract pays 45 credits per second (was 65). ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
 - System Malfunction length effects (Underhanded Upperhand, System Degausser, Accelerated Recovery) now multiply the timer, as the game does. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
 - Clandestine Aid's bonus credits are starting credits. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
+- Planner: a part's situational effect is now a count you set, such as the Pressurizing parts, Spark Plugs or Repulsormod, unless it only applies while something lasts ("while Overcharged"). Effects not known to stack are marked **May stack**. ([#31](https://github.com/fafshari/galactic-racer-web/pull/31))
 
 ## [1.2.1] - 2026-11-13
 
