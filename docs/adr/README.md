@@ -32,6 +32,7 @@ Each file records one decision: the context, what we chose, and what follows fro
 | [0017](0017-open-source-mit.md) | Open-source the code under MIT | Accepted |
 | [0018](0018-versioning-and-changelog.md) | Version the site and keep a changelog | Accepted |
 | [0019](0019-arcade-vehicles.md) | Arcade vehicles page | Accepted |
+| [0021](0021-parts-drawer-stays-open.md) | The parts drawer stays open after a pick | Accepted |
 
 ## Template
 

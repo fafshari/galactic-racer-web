@@ -78,7 +78,7 @@
   }
   function pick(next: Build): void {
     build = next;
-    picker = null; // the drawer closes after every selection (ADR 0012)
+    picker = null; // the drawer closes after a selection (ADR 0012), except the parts drawer (ADR 0021)
   }
   function say(message: string): void {
     status = message;
@@ -399,7 +399,8 @@
         <p class="empty">No favourites yet. Use “Save to favourites” to keep a build here; they stay in this browser.</p>
       {/if}
     {:else if picker?.kind === 'part'}
-      <PartPicker {build} onadd={(id: PartId) => { pick(A.addPart(planner, build, id)); }} />
+      <!-- the parts drawer stays open so several parts can be added in a row (ADR 0021) -->
+      <PartPicker {build} onadd={(id: PartId) => { update(A.addPart(planner, build, id)); }} />
     {:else if picker?.kind === 'favour'}
       <FavourPicker {build} onadd={(id: FavourId) => { pick(A.addFavour(planner, build, id)); }} />
     {:else if picker?.kind === 'import'}
