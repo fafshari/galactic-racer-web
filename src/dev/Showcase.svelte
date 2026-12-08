@@ -234,6 +234,7 @@
             when={conditionText(c)}
             {...c.desc ? { desc: c.desc } : {}}
             repeatable={c.repeatable}
+            unconfirmed={c.unconfirmed}
             {...c.perSecond ? { perSecond: c.perSecond } : {}}
             value={active[c.key]}
             onchange={(v: ActiveCount | undefined) => {

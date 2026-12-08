@@ -45,6 +45,7 @@
             owner={c.owner}
             {...c.desc ? { desc: c.desc } : {}}
             repeatable={c.repeatable}
+            unconfirmed={c.unconfirmed}
             {...c.perSecond ? { perSecond: c.perSecond } : {}}
             {...when ? { when } : {}}
             {...c.kind === 'victims' ? { countLabel: 'opponents hit' } : {}}

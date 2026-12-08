@@ -79,13 +79,13 @@ describe('describeRow', () => {
 });
 
 describe('conditionText', () => {
-  const rule = (requires: Conditional['requires']): Conditional => ({ key: 'x#0', owner: 'X', kind: 'rule', repeatable: false, ...(requires ? { requires } : {}) });
+  const rule = (requires: Conditional['requires']): Conditional => ({ key: 'x#0', owner: 'X', kind: 'rule', repeatable: false, unconfirmed: false, ...(requires ? { requires } : {}) });
 
   it('says when an effect applies in plain words', () => {
     expect(conditionText(rule([{ type: 'TrackedVehicleCondition', props: { Condition: 'Vehicle.Condition.Malfunction' } }]))).toBe('System Malfunction');
     expect(conditionText(rule([{ type: 'TrackedRamjetState', props: { ActiveRamjetStates: ['CriticalWarning'] } }]))).toBe('Redlining');
     expect(conditionText(rule([{ type: 'Takedown', props: { NumberOfTakedownsNeeded: 3 } }]))).toBe('3 Takedowns');
-    expect(conditionText({ key: 'a#active', owner: 'A', kind: 'active', repeatable: false })).toBe('While the ability is active');
+    expect(conditionText({ key: 'a#active', owner: 'A', kind: 'active', repeatable: false, unconfirmed: false })).toBe('While the ability is active');
   });
 
   it('leaves out requirements players would not recognise instead of showing internal names', () => {

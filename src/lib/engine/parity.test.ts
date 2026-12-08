@@ -24,12 +24,16 @@ const legacyEngine = require('../../../tests/legacy/engine.cjs') as LegacyEngine
 const legacySynergy = (require('../../../tests/legacy/synergy.cjs') as LegacySynergy).make(planner);
 const synergy = createSynergy(planner);
 
-/** Compare everything except fields the port intentionally shapes differently (none affect results). */
-const comparable = (r: Pick<Evaluation, 'rows' | 'power' | 'powerBonus'> & { conditionals: readonly { key: string; owner: string; kind: string; repeatable: boolean }[] }) => ({
+/**
+ * Compare everything except fields the port intentionally shapes differently (none affect results). The port also
+ * counts part effects whose stacking is unconfirmed (ADR 0020), which the legacy planner showed on/off: only its
+ * confirmed-stacking flag compares with the legacy one. Both engines apply a count the same way, whatever the flag.
+ */
+const comparable = (r: Pick<Evaluation, 'rows' | 'power' | 'powerBonus'> & { conditionals: readonly { key: string; owner: string; kind: string; repeatable: boolean; unconfirmed?: boolean }[] }) => ({
   rows: r.rows,
   power: r.power,
   powerBonus: r.powerBonus,
-  conditionals: r.conditionals.map((c) => ({ key: c.key, owner: c.owner, kind: c.kind, repeatable: c.repeatable })),
+  conditionals: r.conditionals.map((c) => ({ key: c.key, owner: c.owner, kind: c.kind, repeatable: c.repeatable && c.unconfirmed !== true })),
 });
 
 /** Situational effects the legacy planner never had (ability activation, blast Power per opponent; ADR 0009). */
