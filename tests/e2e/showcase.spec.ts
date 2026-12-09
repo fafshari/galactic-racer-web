@@ -94,3 +94,19 @@ test('pips, rarity chips and counters update the build', async ({ page }) => {
   await expect(toggle.getByRole('button', { name: 'Legendary' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Afterburner Efficiency IV').first()).toBeVisible();
 });
+
+test('hovering a curve reads it out as a sentence, following the pointer', async ({ page }) => {
+  await page.getByText('Show curve').first().click();
+  const plot = page.locator('.curve-chart > .plot').first();
+  await plot.scrollIntoViewIfNeeded(); // the mouse only reaches what's on screen
+  const box = await plot.boundingBox();
+  if (!box) throw new Error('no plot');
+  const note = page.locator('.curve-chart > .note');
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2);
+  await expect(note).toHaveText(/^At .+, .+ is .+\.$/);
+  const first = await note.textContent();
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2);
+  await expect(note).not.toHaveText(first ?? '');
+  await page.mouse.move(box.x + box.width / 2, box.y - 60); // off the chart
+  await expect(note).toHaveCount(0);
+});

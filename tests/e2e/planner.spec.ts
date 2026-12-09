@@ -27,6 +27,7 @@ test('a link shared from the legacy planner opens the same build with the same n
   await expect(tiles.nth(0)).toContainText('504');
   await expect(tiles.nth(1)).toContainText('589');
   await expect(tiles.nth(2)).toContainText('+24/80'); // Surge: sustained / burst
+  await expect(tiles.nth(3)).toContainText('+8'); // Slipstream
   await expect(page.getByRole('group', { name: 'Boost level' }).getByRole('button', { name: 'Level 8' })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });

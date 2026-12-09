@@ -150,6 +150,24 @@ describe('speeds', () => {
     expect(s.ramjetKnown).toBe(true);
     expect(kmh(s.surge)).toBe(24);
     expect(kmh(s.top + s.surgeBurst)).toBe(499);
+    expect(kmh(s.slipstream)).toBe(8); // the 5 mph default every vehicle shares
+  });
+
+  it('Improved Drafting doubles the slipstream bonus, and counted Pressurizing Inlets stacks add to it', () => {
+    const part = (name: string) => {
+      const p = planner.affixes.find((a) => a.name === name);
+      if (!p) throw new Error(`no part ${name}`);
+      return p.id;
+    };
+    const drafting: Build = { ...decodeBuild(SHARED), parts: [part('Improved Drafting')] };
+    expect(speeds(planner, drafting, evaluate(planner, drafting)).slipstream).toBeCloseTo(10);
+    const inletsId = part('Pressurizing Inlets IV');
+    const inlets: Build = { ...decodeBuild(SHARED), parts: [inletsId] };
+    const key = evaluate(planner, inlets).conditionals.find((c) => c.key.startsWith(inletsId))?.key;
+    if (key === undefined) throw new Error('no conditional');
+    const counted: Build = { ...inlets, active: { [key]: 3 } };
+    expect(speeds(planner, inlets, evaluate(planner, inlets)).slipstream).toBeCloseTo(5);
+    expect(speeds(planner, counted, evaluate(planner, counted)).slipstream).toBeCloseTo(5 * (1 + 3 * 0.12)); // +12% per stack
   });
 
   it('rise with counted Speed procs: 4 Calibrating Landings take the same build to 435 km/h', () => {

@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **minor** for new features and new game content
 - **patch** for fixes and corrections
 
+## [2.2.0] - 2026-12-09
+
+### Added
+
+- Planner: a **Slipstream** tile in the build readout shows how much top speed slipstreaming adds, including Improved Drafting and counted Pressurizing Inlets stacks, and your top speed while slipstreaming.
+- Planner: hover, tap or use the arrow keys along any curve chart in **What changes** to read it at that point in a short sentence, such as "At 150 km/h, turn radius is 42 m with this build (was 48 m)."
+
+### Changed
+
+- Planner: the readout's boost tiles sit in two rows, Afterburner and Ramjet above Surge and Slipstream, and the Surge tile also shows your top speed while Surging.
+
 ## [2.1.1] - 2026-12-07
 
 ### Changed
@@ -132,6 +143,7 @@ First versioned release: the site rebuilt on Astro and Svelte and moved to Verce
 - Game data and icons datamined from the game files, with the fan-made, not-affiliated notice on every page.
 - Open source under the MIT license.
 
+[2.2.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/fafshari/galactic-racer-web/compare/v1.2.1...v2.0.0

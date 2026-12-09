@@ -51,13 +51,20 @@
         <p>The second is the burst: a short spike when Surging starts. It ramps in over 0.15 s, holds until 0.35 s and fades out by 1.4 s.</p>
       </InfoTip></h3>
       <span class="number">+{kmh(speeds.surge)}/{kmh(speeds.surgeBurst)}<small>km/h</small></span>
+      <span class="detail">{kmh(speeds.top + speeds.surge)} km/h while Surging</span>
+    </div>
+    <div class="tile">
+      <h3 class="heading">Slipstream<InfoTip label="Slipstream">
+        <p>What slipstreaming (drafting close behind another racer) adds on top of your top speed. The base is {kmh(5)} km/h; slipstream parts raise it, including stacks you've counted.</p>
+        <p>Other "while slipstreaming" effects, like extra Power, count toward your top speed once you trigger them in the readout.</p>
+      </InfoTip></h3>
+      <span class="number">+{kmh(speeds.slipstream)}<small>km/h</small></span>
+      <span class="detail">{kmh(speeds.top + speeds.slipstream)} km/h while slipstreaming</span>
     </div>
   </div>
 </div>
 
 <style lang="scss">
-  @use '../../styles/breakpoints' as bp;
-
   .speed-panel {
     display: grid;
     gap: var(--space-2);
@@ -112,14 +119,11 @@
     opacity: 0.8;
   }
 
+  // two rows of two: the boosts (Afterburner, Ramjet), then the situational speeds (Surge, Slipstream)
   .speed-panel > .boosts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
-
-    @include bp.phone {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   .boosts > .tile {

@@ -141,7 +141,7 @@ export interface RowView {
 }
 
 /** "Speed (km/h)" -> ["Speed", "km/h"]; "Grip blend" -> ["Grip blend", ""]. */
-function axisParts(axis: string): [string, string] {
+export function axisParts(axis: string): [string, string] {
   const m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(axis);
   return m ? [m[1] ?? axis, m[2] ?? ''] : [axis, ''];
 }
