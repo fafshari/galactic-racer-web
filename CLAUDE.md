@@ -71,7 +71,7 @@ From [ADR 0012](docs/adr/0012-build-overview-ux.md): the build page becomes an *
 - the four ability slots
 - installed parts
 
-The **readout** sits in a column beside it. Clicking a slot or "Add part" opens a **slide-over drawer** picker instead of long lists. **The drawer closes after every selection, except the parts drawer, which stays open so several parts can be added ([ADR 0021](docs/adr/0021-parts-drawer-stays-open.md)).** On phones the columns stack and the drawer becomes a full-screen bottom sheet. The tour simulator gets the same overhaul.
+The **readout** sits in a column beside it by default; visitors can move any panel to any of the three columns ([ADR 0022](docs/adr/0022-arrangeable-panels.md)). Clicking a slot or "Add part" opens a **slide-over drawer** picker instead of long lists. **The drawer closes after every selection, except the parts drawer, which stays open so several parts can be added ([ADR 0021](docs/adr/0021-parts-drawer-stays-open.md)).** On phones the columns stack and the drawer becomes a full-screen bottom sheet. The tour simulator gets the same overhaul.
 
 The `/components` showcase is **development only**: the route is injected for `astro dev` and never built for production.
 
@@ -247,7 +247,7 @@ Showcased at `/components` under `npm run dev`. Every new component, and every n
 | Pickers | `Drawer` (native modal `<dialog>`; bottom sheet on phones), `PartCard`, `RarityToggle`, `ChoiceCard`, `SearchField` |
 | Readout | `SituationalEffect` (on/off or a 0–50 trigger count), `ChangeRow` (renders a `RowView` from `src/lib/format`), `CurveChart` (before/after line chart) |
 | Arcade | `ArcadeCard` (one Arcade event: planet, medal times, lock, the vehicle's levels, speeds and kit, and a planner link) |
-| Layout | `Panel` (a titled overview panel with a count and actions; with `collapseKey` its title collapses it, remembered under `swgr-collapsed`), `FavourRow`, `FavoriteRow` (a saved build: icons, ability diamond, name, best boost) |
+| Layout | `Panel` (a titled overview panel with a count and actions; with `collapseKey` its title collapses it, remembered under `swgr-collapsed`), `FavourRow`, `FavoriteRow` (a saved build: icons, ability diamond, name, best boost), `ColumnBoard` (items dragged between columns, or moved with arrow buttons) |
 | Pages | `BuildPlanner/` (the planner island, its pickers and the screenshot import), `PlannerNotes.astro` |
 
 - **Logic in `src/lib`, not components.** Formatting and anything else testable without a DOM belongs in `src/lib/format` (or `lib/engine`). Components take the result as props.
@@ -271,6 +271,7 @@ Showcased at `/components` under `npm run dev`. Every new component, and every n
 - **Start-up:**
   - A `#gr2-…` link wins.
   - Otherwise the last build is restored from `localStorage` (`swgr-build`, the legacy key), validated by `restoreBuild`.
+- **Panel layout** (`lib/planner/layout.ts`, ADR 0022): "Arrange panels" opens a `ColumnBoard` of the three columns. Saved under `swgr-layout` (removed when it's the default); an empty column takes no room, and stacked columns go row by row.
 - **Stale links:** once the build stops matching the link it was opened from, the hash is removed, so a reload keeps the user's edits.
 - **Favourites** (`lib/planner/favorites.ts`): saved in `localStorage` under `swgr-favorites` as build codes plus a name, newest first, at most 100. Saving the same build again moves it to the top. The row's speed is the faster of Afterburner and Ramjet with every on/off situational effect triggered (`allTriggered`); counted effects (per trigger, per second, per opponent) stay at zero.
 - **Copy build link** writes the hash and copies the URL. If the clipboard is blocked, the code is left in the box to copy by hand.

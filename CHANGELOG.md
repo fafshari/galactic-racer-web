@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **minor** for new features and new game content
 - **patch** for fixes and corrections
 
+## [2.3.0] - 2026-12-09
+
+### Added
+
+- Planner: **Arrange panels** in the toolbar lets you drag any panel into any of the three columns, or move it with its arrow buttons. Your layout is kept in this browser, and "Reset to default" puts it back. ([#36](https://github.com/fafshari/galactic-racer-web/pull/36))
+
 ## [2.2.1] - 2026-12-09
 
 ### Fixed
@@ -149,6 +155,7 @@ First versioned release: the site rebuilt on Astro and Svelte and moved to Verce
 - Game data and icons datamined from the game files, with the fan-made, not-affiliated notice on every page.
 - Open source under the MIT license.
 
+[2.3.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/fafshari/galactic-racer-web/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.0...v2.1.1

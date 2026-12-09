@@ -320,3 +320,41 @@ test('panel titles collapse their panel, and the choice survives a reload', asyn
   await page.getByRole('button', { name: /^What changes/ }).click();
   await expect(page.locator('.change-row').first()).toBeHidden();
 });
+
+test('panels can be dragged or moved into another column, and the layout survives a reload', async ({ page }) => {
+  await page.goto(`/#${SHARED}`);
+  await ready(page);
+  await page.evaluate(() => { localStorage.removeItem('swgr-layout'); });
+  const columnOf = (title: RegExp) =>
+    page.getByRole('button', { name: title }).evaluate((el) => {
+      const stack = el.closest('.stack, .side');
+      if (!stack) return -1;
+      return [...document.querySelectorAll('.layout .stack, .layout > .side')].indexOf(stack);
+    });
+  expect(await columnOf(/^What changes/)).toBe(2);
+
+  await page.getByRole('button', { name: 'Arrange panels' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Arrange panels' });
+  const board = drawer.getByRole('group', { name: 'Panel layout' });
+  // drag What changes to the top of the left column
+  await board.locator('[data-id="changes"]').dragTo(board.locator('[data-id="vehicle"]'), { targetPosition: { x: 20, y: 4 } });
+  await expect(board.getByRole('region', { name: 'Left column' }).locator('[data-id]').first()).toHaveAttribute('data-id', 'changes');
+  // the keyboard route: Vehicle stats to the middle column; focus stays on the panel's buttons
+  await board.getByRole('button', { name: 'Move Vehicle stats to the Middle column' }).click();
+  await expect(board.getByRole('region', { name: 'Middle column' }).locator('[data-id="vehicle"]')).toBeVisible();
+  await expect(page.locator(':focus')).toHaveAttribute('aria-label', /^Move Vehicle stats/);
+  await page.keyboard.press('Escape');
+
+  expect(await columnOf(/^What changes/)).toBe(0);
+  expect(await columnOf(/^Vehicle stats/)).toBe(1);
+  await page.reload();
+  await ready(page);
+  expect(await columnOf(/^What changes/)).toBe(0);
+  expect(await columnOf(/^Vehicle stats/)).toBe(1);
+
+  await page.getByRole('button', { name: 'Arrange panels' }).click();
+  await drawer.getByRole('button', { name: 'Reset to default' }).click();
+  await page.keyboard.press('Escape');
+  expect(await columnOf(/^What changes/)).toBe(2);
+  expect(await page.evaluate(() => localStorage.getItem('swgr-layout'))).toBeNull();
+});
