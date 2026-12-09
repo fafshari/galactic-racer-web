@@ -125,6 +125,17 @@ describe('engine (legacy cases)', () => {
       for (const c of evaluate(planner, build({ style: s.id, abilities: [...s.abilities] })).conditionals) expect(c.unconfirmed).toBe(false);
     }
   });
+
+  it('Bounce Back stacks on every crash reset (measured in game): a confirmed count, +3 Power each', () => {
+    const style = planner.styles.find((s) => s.id === 'Pvp_Style_Struggling');
+    if (!style) throw new Error('no Tenacious');
+    const b = build({ style: style.id, abilities: [...style.abilities] });
+    const c = evaluate(planner, b).conditionals.find((x) => x.key.startsWith('TRT_AfterCrashIncreaseSpeed'));
+    if (!c) throw new Error('no Bounce Back');
+    expect([c.repeatable, c.unconfirmed]).toEqual([true, false]);
+    const power = (n: number) => asModifier(first(row(evaluate(planner, { ...b, active: { [c.key]: n } }), 'VehicleGameplayConfig.Power'))).add;
+    expect(power(2) - power(1)).toBe(3);
+  });
 });
 
 describe('engine (speed procs feed Power, ADR 0009)', () => {

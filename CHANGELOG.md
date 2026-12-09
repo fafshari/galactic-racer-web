@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **minor** for new features and new game content
 - **patch** for fixes and corrections
 
+## [2.2.1] - 2026-12-09
+
+### Fixed
+
+- Planner: **Bounce Back** (Tenacious) now stacks each time you reset from a Crash, +3 Power per trigger, as tested in game. Set how many times it triggered instead of switching it on. Favourites leave it at zero, as with other stacking effects. ([#35](https://github.com/fafshari/galactic-racer-web/pull/35))
+
 ## [2.2.0] - 2026-12-09
 
 ### Added
@@ -143,6 +149,7 @@ First versioned release: the site rebuilt on Astro and Svelte and moved to Verce
 - Game data and icons datamined from the game files, with the fan-made, not-affiliated notice on every page.
 - Open source under the MIT license.
 
+[2.2.1]: https://github.com/fafshari/galactic-racer-web/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/fafshari/galactic-racer-web/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/fafshari/galactic-racer-web/compare/v2.0.0...v2.1.0
