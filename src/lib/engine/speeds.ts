@@ -21,6 +21,8 @@ export interface Speeds {
   surge: number;
   /** The short spike when Surging starts. */
   surgeBurst: number;
+  /** Extra top speed while slipstreaming (drafting behind another racer). */
+  slipstream: number;
 }
 
 /** A tuned value from the evaluation, falling back to the vehicle's base value when the build doesn't change it. */
@@ -46,5 +48,6 @@ export function speeds(data: PlannerData, build: Build, result: Evaluation): Spe
     ramjetKnown: typeof ramjet === 'number',
     surge: num(fieldValue(data, build, result, 'VehicleThrustConfig', 'SurgeOngoingTopSpeedIncreaseMph')),
     surgeBurst: num(fieldValue(data, build, result, 'VehicleThrustConfig', 'SurgeBoostTopSpeedIncreaseMph')),
+    slipstream: num(fieldValue(data, build, result, 'VehicleDraftingConfig', 'TopSpeedIncreaseMph')),
   };
 }
