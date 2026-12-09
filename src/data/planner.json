@@ -7528,7 +7528,8 @@
           "tunesets": [
             "TNS_Affix_IncreaseStat_Speed_2",
             "TNS_Affix_IncreaseStat_Speed_1"
-          ]
+          ],
+          "repeat": true
         }
       ],
       "icon": "T_UI_Keyword_Crash_Icn"
