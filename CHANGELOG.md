@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
-- Planner: **Bounce Back** (Tenacious) now stacks each time you reset from a Crash, +3 Power per trigger, as tested in game. Set how many times it triggered instead of switching it on. Favourites leave it at zero, as with other stacking effects.
+- Planner: **Bounce Back** (Tenacious) now stacks each time you reset from a Crash, +3 Power per trigger, as tested in game. Set how many times it triggered instead of switching it on. Favourites leave it at zero, as with other stacking effects. ([#35](https://github.com/fafshari/galactic-racer-web/pull/35))
 
 ## [2.2.0] - 2026-12-09
 
