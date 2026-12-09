@@ -11,12 +11,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Planner: a **Slipstream** tile in the build readout shows how much top speed slipstreaming adds, including Improved Drafting and counted Pressurizing Inlets stacks, and your top speed while slipstreaming.
-- Planner: hover, tap or use the arrow keys along any curve chart in **What changes** to read it at that point in a short sentence, such as "At 150 km/h, turn radius is 42 m with this build (was 48 m)."
+- Planner: a **Slipstream** tile in the build readout shows how much top speed slipstreaming adds, including Improved Drafting and counted Pressurizing Inlets stacks, and your top speed while slipstreaming. ([#34](https://github.com/fafshari/galactic-racer-web/pull/34))
+- Planner: hover, tap or use the arrow keys along any curve chart in **What changes** to read it at that point in a short sentence, such as "At 150 km/h, turn radius is 42 m with this build (was 48 m)." ([#34](https://github.com/fafshari/galactic-racer-web/pull/34))
 
 ### Changed
 
-- Planner: the readout's boost tiles sit in two rows, Afterburner and Ramjet above Surge and Slipstream, and the Surge tile also shows your top speed while Surging.
+- Planner: the readout's boost tiles sit in two rows, Afterburner and Ramjet above Surge and Slipstream, and the Surge tile also shows your top speed while Surging. ([#34](https://github.com/fafshari/galactic-racer-web/pull/34))
 
 ## [2.1.1] - 2026-12-07
 
