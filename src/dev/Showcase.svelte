@@ -6,6 +6,8 @@
   import Button from '~/components/Button/Button.svelte';
   import ChangeRow from '~/components/ChangeRow/ChangeRow.svelte';
   import ChoiceCard from '~/components/ChoiceCard/ChoiceCard.svelte';
+  import ColumnBoard from '~/components/ColumnBoard/ColumnBoard.svelte';
+  import { COLUMN_NAMES, DEFAULT_LAYOUT, movePanel, nudgePanel, PANEL_NAMES, type ColumnIndex, type Direction, type PanelId } from '~/lib/planner/layout.ts';
   import Drawer from '~/components/Drawer/Drawer.svelte';
   import GameIcon from '~/components/GameIcon/GameIcon.svelte';
   import HoverTip from '~/components/HoverTip/HoverTip.svelte';
@@ -78,6 +80,9 @@
     planner.affixes.filter((p) => p.mp.length && p.rarity === 'Rare' && `${p.name} ${p.desc}`.toLowerCase().includes(query.toLowerCase())).slice(0, 6),
   );
   let vehicle = $state<VehicleId>('Bike' as VehicleId);
+
+  // ---- column board demo: the planner's real panels -------------------------------------------------
+  let layout = $state(DEFAULT_LAYOUT);
 </script>
 
 <div class="showcase" data-theme={theme}>
@@ -185,6 +190,15 @@
           <ArcadeCard card={arcadeCard(planner, e)} />
         {/each}
       </div>
+    </article>
+    <article class="specimen">
+      <h3 class="name">ColumnBoard (drag, or the arrow buttons)</h3>
+      <ColumnBoard
+        label="Panel layout"
+        columns={layout.map((ids, c) => ({ label: COLUMN_NAMES[c] ?? '', items: ids.map((id) => ({ id, label: PANEL_NAMES[id], ...(id === 'favours' ? { note: 'Campaign only' } : {}) })) }))}
+        onmove={(id: string, c: number, i: number) => { layout = movePanel(layout, id as PanelId, c as ColumnIndex, i); }}
+        onnudge={(id: string, d: Direction) => { layout = nudgePanel(layout, id as PanelId, d); }}
+      />
     </article>
     <Panel title="Favours" count="2">
       <div class="stack">

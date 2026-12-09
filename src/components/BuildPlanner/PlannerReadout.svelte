@@ -10,6 +10,8 @@
   import SpeedPanel from '../SpeedPanel/SpeedPanel.svelte';
 
   interface Props {
+    /** Which readout panel this is; each one can sit in any column (see lib/planner/layout.ts). */
+    panel: 'readout' | 'situational' | 'changes';
     build: Build;
     result: Evaluation;
     speeds: Speeds;
@@ -19,17 +21,17 @@
     onactive: (key: string, value: ActiveCount | undefined) => void;
   }
 
-  const { build, result, speeds, groups, summary, onactive }: Props = $props();
+  const { panel, build, result, speeds, groups, summary, onactive }: Props = $props();
   // when each situational effect applies, where its description alone doesn't say (see situationalWhen)
   const whens = $derived(situationalWhen(result));
 </script>
 
-<div class="planner-readout">
+{#if panel === 'readout'}
   <Panel title="Build readout" collapseKey="planner.readout">
     {#snippet actions()}<span class="summary">{summary}</span>{/snippet}
     <SpeedPanel {speeds} powerBonus={result.powerBonus} />
   </Panel>
-
+{:else if panel === 'situational'}
   <Panel title="Situational effects" collapseKey="planner.situational">
     {#snippet actions()}
       <InfoTip label="Situational effects">
@@ -58,7 +60,7 @@
       <p class="empty">None in this build. Parts and traits with "while…" or "after…" effects appear here.</p>
     {/if}
   </Panel>
-
+{:else}
   <Panel title="What changes" collapseKey="planner.changes">
     {#snippet actions()}
       <span class="legend">Base → with this build</span>
@@ -77,15 +79,9 @@
       </div>
     {/each}
   </Panel>
-</div>
+{/if}
 
 <style lang="scss">
-  .planner-readout {
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-  }
-
   .summary,
   .legend {
     color: var(--color-muted);
